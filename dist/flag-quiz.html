@@ -1,0 +1,6378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>세계 국기 퀴즈 · 197개국 암기장</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+/* ==========================================================================
+   세계 국기 퀴즈 & 암기장 — Design System & Responsive Styles
+   ========================================================================== */
+
+:root {
+  --bg-page: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --bg-slot: #F8FAFC;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --primary-tint: #EFF6FF;
+
+  --correct: #16A34A;
+  --correct-bg: #DCFCE7;
+
+  --wrong: #DC2626;
+  --wrong-bg: #FEE2E2;
+
+  --tip-text: #B45309;
+  --tip-border: #FDE68A;
+  --tip-bg: #FEF3C7;
+
+  --heart-active: #EF4444;
+  --heart-inactive: #CBD5E1;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+
+  --radius-shell: 20px;
+  --radius-control: 12px;
+  --radius-flag: 6px;
+
+  --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-flag: 0 2px 6px rgba(15, 23, 42, 0.08);
+  --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Viewport & Shell (Mobile full 100dvh / PC centered 560px white card)
+   ========================================================================== */
+
+.app-viewport {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+}
+
+.app-shell {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  position: relative;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  gap: 16px;
+}
+
+.screen.is-active {
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  html, body {
+    background-color: var(--bg-page);
+  }
+
+  .app-viewport {
+    background-color: var(--bg-page);
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+  }
+
+  .app-shell {
+    max-width: 560px;
+    width: 100%;
+    min-height: 680px;
+    flex: 0 1 auto;
+    border-radius: var(--radius-shell);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .screen {
+    padding: 28px 28px 24px;
+    gap: 20px;
+  }
+}
+
+/* ==========================================================================
+   Flag Rendering Rules (3:2 fixed aspect slot + border/shadow on image)
+   ========================================================================== */
+
+.flag-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background-color: var(--bg-slot);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.flag-slot-lg {
+  max-width: 280px;
+  margin: 0 auto;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.flag-slot-md {
+  max-width: 230px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.flag-slot-sm {
+  padding: 8px;
+}
+
+.flag-slot-xs {
+  width: 58px;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.flag-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-flag);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-flag);
+  display: block;
+  background-color: #FFFFFF;
+}
+
+.flag-img[src=""] {
+  visibility: hidden;
+}
+
+/* ==========================================================================
+   Shared Buttons & Progress Bar
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
+  font-size: 16px;
+  font-weight: 700;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-lg {
+  min-height: 58px;
+  gap: 2px;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border);
+  flex-direction: row;
+  gap: 8px;
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-slot);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost {
+  background-color: var(--bg-slot);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  flex-direction: row;
+  gap: 6px;
+}
+
+.btn-ghost:hover {
+  background-color: #E2E8F0;
+  color: var(--text-primary);
+}
+
+.btn-main-text {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.btn-sub-text {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.88;
+}
+
+.icon-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-pill-btn:hover {
+  background-color: var(--bg-slot);
+  color: var(--text-primary);
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--border);
+  overflow: hidden;
+}
+
+.progress-track-sm {
+  height: 6px;
+}
+
+.progress-track-md {
+  height: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.screen-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   01. START SCREEN
+   ========================================================================== */
+
+.start-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background-color: var(--primary-tint);
+  color: var(--primary);
+  border: 1px solid #DBEAFE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.dex-entry-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  padding: 7px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background-color: var(--bg-slot);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dex-entry-btn:hover {
+  background-color: var(--primary-tint);
+  border-color: #BFDBFE;
+}
+
+.dex-entry-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dex-entry-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.start-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.config-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.config-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.config-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pool-notice {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--tip-text);
+  background-color: var(--tip-bg);
+  border: 1px solid var(--tip-border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* 3-part segment control */
+.segment-control {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--bg-slot);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.segment-btn {
+  min-height: 40px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.segment-btn:hover:not(.is-selected) {
+  color: var(--text-primary);
+}
+
+.segment-btn.is-selected {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+/* 3x2 Region chips */
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.chip-btn {
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  border: 1.5px solid var(--border);
+  background-color: var(--bg-card);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.chip-btn:hover:not(.is-selected) {
+  border-color: var(--border-strong);
+  background-color: var(--bg-slot);
+  color: var(--text-primary);
+}
+
+.chip-btn.is-selected {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+/* 3-col Tier cards */
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tier-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 66px;
+  padding: 10px 8px;
+  border-radius: var(--radius-control);
+  border: 1.5px solid var(--border);
+  background-color: var(--bg-card);
+  transition: all 0.15s ease;
+}
+
+.tier-card:hover:not(.is-selected) {
+  border-color: var(--border-strong);
+  background-color: var(--bg-slot);
+}
+
+.tier-card.is-selected {
+  background-color: var(--primary-tint);
+  border-color: var(--primary);
+}
+
+.tier-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tier-card.is-selected .tier-title {
+  color: var(--primary);
+}
+
+.tier-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.tier-card.is-selected .tier-count {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.start-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.btn-review {
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.review-count-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wrong);
+  background-color: var(--wrong-bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   02. PLAY SCREEN
+   ========================================================================== */
+
+.play-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.play-progress-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.play-progress-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.play-mode-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wrong);
+  background-color: var(--wrong-bg);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.play-progress-text {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.play-status-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.hearts-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.heart-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--heart-active);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.heart-icon.is-lost {
+  color: var(--heart-inactive);
+  transform: scale(0.88);
+}
+
+.hint-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--tip-border);
+  background-color: var(--tip-bg);
+  color: var(--tip-text);
+  font-size: 12px;
+  font-weight: 700;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.hint-pill-btn:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.hint-pill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background-color: var(--bg-slot);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.play-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.question-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.flag-stage {
+  margin-bottom: 12px;
+}
+
+.question-name-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 10px;
+  gap: 10px;
+}
+
+.region-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--primary-tint);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.question-country-name {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.question-prompt {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Hint banner */
+.hint-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: var(--radius-control);
+  background-color: var(--tip-bg);
+  border: 1px solid var(--tip-border);
+  color: var(--tip-text);
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-weight: 600;
+  animation: fadeSlideIn 0.2s ease;
+}
+
+.hint-banner-icon {
+  flex-shrink: 0;
+  line-height: 1.35;
+}
+
+/* Choices: Flag -> Name (1x4 mobile, 2x2 PC) */
+.choices-container {
+  display: grid;
+  gap: 10px;
+}
+
+.choices-container.mode-flag-to-name {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .choices-container.mode-flag-to-name {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+.choice-text-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  border: 1.5px solid var(--border);
+  background-color: var(--bg-card);
+  text-align: left;
+  transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.08s ease;
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .choice-text-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background-color: var(--primary-tint);
+  }
+}
+
+.choice-text-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.choice-key {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background-color: var(--bg-slot);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.choice-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+/* Choices: Name -> Flag (always 2x2 grid) */
+.choices-container.mode-name-to-flag {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.choice-flag-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 8px 10px;
+  border-radius: var(--radius-control);
+  border: 1.5px solid var(--border);
+  background-color: var(--bg-card);
+  transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.08s ease;
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .choice-flag-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background-color: var(--primary-tint);
+  }
+}
+
+.choice-flag-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.choice-flag-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.choice-flag-btn .choice-key {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+}
+
+/* Choice feedback states */
+.choice-btn.is-correct {
+  border-color: var(--correct) !important;
+  background-color: var(--correct-bg) !important;
+}
+
+.choice-btn.is-correct .choice-key {
+  background-color: var(--correct);
+  border-color: var(--correct);
+  color: #FFFFFF;
+}
+
+.choice-btn.is-wrong {
+  border-color: var(--wrong) !important;
+  background-color: var(--wrong-bg) !important;
+}
+
+.choice-btn.is-wrong .choice-key {
+  background-color: var(--wrong);
+  border-color: var(--wrong);
+  color: #FFFFFF;
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+.choice-btn.is-dimmed {
+  opacity: 0.55;
+}
+
+.play-shortcuts {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .play-shortcuts {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding-top: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .play-shortcuts kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-slot);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-family: inherit;
+    margin-right: 3px;
+  }
+}
+
+/* ==========================================================================
+   03. WRONG ANSWER SHEET (Mobile) / MODAL (PC)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(15, 23, 42, 0.48);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  animation: fadeIn 0.16s ease;
+}
+
+.modal-backdrop-center {
+  align-items: center;
+  padding: 18px;
+}
+
+.sheet-card {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--bg-card);
+  border-radius: 24px 24px 0 0;
+  padding: 12px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.18);
+  max-height: 92dvh;
+  overflow-y: auto;
+  animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--border-strong);
+  margin: 0 auto 2px;
+}
+
+@media (min-width: 768px) {
+  .modal-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+
+  .sheet-card {
+    max-width: 470px;
+    border-radius: var(--radius-shell);
+    padding: 24px;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+    animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sheet-handle {
+    display: none;
+  }
+}
+
+.sheet-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.compare-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background-color: var(--bg-card);
+}
+
+.compare-card-wrong {
+  border-color: #FECACA;
+  background-color: #FFFBFB;
+}
+
+.compare-card-correct {
+  border-color: var(--correct);
+  background-color: #F0FDF4;
+}
+
+.compare-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.compare-label-wrong {
+  background-color: var(--wrong-bg);
+  color: var(--wrong);
+}
+
+.compare-label-correct {
+  background-color: var(--correct-bg);
+  color: var(--correct);
+}
+
+.compare-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.similar-alert {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: var(--wrong-bg);
+  color: var(--wrong);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tip-box {
+  background-color: var(--tip-bg);
+  border: 1px solid var(--tip-border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tip-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tip-box-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--tip-text);
+}
+
+.tip-meta-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tip-text);
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.tip-box-body {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #78350F;
+  font-weight: 500;
+  word-break: keep-all;
+}
+
+.btn-full {
+  width: 100%;
+  flex-direction: row;
+}
+
+/* ==========================================================================
+   04. RESULT SCREEN
+   ========================================================================== */
+
+.result-header {
+  text-align: center;
+}
+
+.result-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.result-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background-color: var(--bg-slot);
+  border: 1px solid var(--border);
+}
+
+.result-score {
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.result-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  background-color: var(--correct-bg);
+  color: var(--correct);
+}
+
+.result-status-badge.is-gameover {
+  background-color: var(--wrong-bg);
+  color: var(--wrong);
+}
+
+.result-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.result-hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.result-unlock-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--primary);
+  background-color: var(--primary-tint);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.result-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-heading {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.result-wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.wrong-review-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+}
+
+.wrong-review-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wrong-review-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wrong-review-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.wrong-review-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.wrong-review-sub strong {
+  color: var(--wrong);
+  font-weight: 700;
+}
+
+.wrong-review-tip {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--tip-text);
+  background-color: var(--tip-bg);
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  word-break: keep-all;
+}
+
+.perfect-card {
+  padding: 20px 16px;
+  border-radius: 14px;
+  background-color: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.perfect-card-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--correct);
+}
+
+.perfect-card-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.result-dex-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-slot);
+}
+
+.result-dex-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+
+.result-dex-label {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.result-dex-stat {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.result-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   05. ENCYCLOPEDIA (DEX) SCREEN
+   ========================================================================== */
+
+.screen-dex {
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .screen-dex {
+    max-height: 82vh;
+  }
+}
+
+.dex-header {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.dex-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dex-header-stat {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--primary);
+  min-width: 64px;
+  text-align: right;
+}
+
+.dex-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dex-progress-pct {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  min-width: 34px;
+  text-align: right;
+}
+
+.dex-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.dex-search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.dex-search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background-color: var(--bg-slot);
+  font-size: 14px;
+  color: var(--text-primary);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dex-search-input:focus {
+  border-color: var(--primary);
+  background-color: var(--bg-card);
+  outline: none;
+}
+
+.dex-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background-color: var(--border);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dex-region-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.dex-region-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.dex-tab {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.dex-tab.is-selected {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.dex-status-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: var(--bg-slot);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.status-pill.is-selected {
+  background-color: var(--primary-tint);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.dex-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 2px;
+  padding-bottom: 12px;
+}
+
+.dex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .dex-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+}
+
+.dex-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px 9px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.dex-card.is-unlocked:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.dex-card.is-locked {
+  background-color: var(--bg-slot);
+  cursor: default;
+}
+
+.dex-card-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.dex-card.is-locked .dex-card-name {
+  color: var(--text-muted);
+}
+
+.dex-locked-slot {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+  background-color: #E2E8F0;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dex-wrong-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--wrong);
+  background-color: var(--wrong-bg);
+  border: 1px solid #FECACA;
+  padding: 1px 5px;
+  border-radius: 999px;
+}
+
+.dex-empty {
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.dex-empty-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dex-empty-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   DEX DETAIL MODAL
+   ========================================================================== */
+
+.detail-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-shell);
+  padding: 22px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24);
+  animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.detail-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background-color: var(--bg-slot);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-close-btn:hover {
+  background-color: var(--border);
+  color: var(--text-primary);
+}
+
+.detail-head {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.detail-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.detail-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background-color: var(--bg-slot);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.detail-clues {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: var(--bg-slot);
+  border: 1px solid var(--border);
+}
+
+.detail-clue-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-clue-k {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.detail-clue-v {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.detail-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+}
+
+.stat-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stat-val {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.stat-val-correct {
+  color: var(--correct);
+}
+
+.stat-val-wrong {
+  color: var(--wrong);
+}
+
+.detail-similar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.detail-similar-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.detail-similar-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.similar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-slot);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.similar-chip.is-clickable:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-tint);
+  color: var(--primary);
+}
+
+.similar-chip.is-locked {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.similar-chip-flag {
+  width: 20px;
+  height: 14px;
+  object-fit: contain;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(32px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeSlideIn {
+  from { transform: translateY(-4px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="app-viewport">
+    <main class="app-shell" id="app-shell">
+
+      <!-- =====================================================
+           01. START SCREEN
+      ===================================================== -->
+      <section class="screen screen-start is-active" id="screen-start" aria-label="시작 화면">
+        <header class="start-header">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                <line x1="4" y1="22" x2="4" y2="15"></line>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1 class="brand-title">세계 국기 퀴즈</h1>
+              <p class="brand-sub">197개국 도감 &amp; 암기장</p>
+            </div>
+          </div>
+
+          <button type="button" class="dex-entry-btn" id="btn-open-dex" aria-label="국기 도감 열기">
+            <span class="dex-entry-top">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+              <span>도감</span>
+            </span>
+            <span class="dex-entry-count tabular" id="start-dex-count">0/197</span>
+          </button>
+        </header>
+
+        <div class="start-body">
+          <!-- Game Mode -->
+          <div class="config-group">
+            <label class="config-label">게임 모드</label>
+            <div class="segment-control" role="radiogroup" aria-label="게임 모드 선택" id="mode-selector">
+              <button type="button" class="segment-btn is-selected" data-mode="flag-to-name" role="radio" aria-checked="true">국기 → 나라</button>
+              <button type="button" class="segment-btn" data-mode="name-to-flag" role="radio" aria-checked="false">나라 → 국기</button>
+              <button type="button" class="segment-btn" data-mode="mixed" role="radio" aria-checked="false">랜덤 섞기</button>
+            </div>
+          </div>
+
+          <!-- Region -->
+          <div class="config-group">
+            <label class="config-label">출제 대륙 선택</label>
+            <div class="region-grid" role="radiogroup" aria-label="출제 대륙 선택" id="region-selector">
+              <button type="button" class="chip-btn is-selected" data-region="전 세계" role="radio" aria-checked="true">전 세계</button>
+              <button type="button" class="chip-btn" data-region="아시아" role="radio" aria-checked="false">아시아</button>
+              <button type="button" class="chip-btn" data-region="유럽" role="radio" aria-checked="false">유럽</button>
+              <button type="button" class="chip-btn" data-region="아프리카" role="radio" aria-checked="false">아프리카</button>
+              <button type="button" class="chip-btn" data-region="아메리카" role="radio" aria-checked="false">아메리카</button>
+              <button type="button" class="chip-btn" data-region="오세아니아" role="radio" aria-checked="false">오세아니아</button>
+            </div>
+          </div>
+
+          <!-- Difficulty -->
+          <div class="config-group">
+            <div class="config-label-row">
+              <label class="config-label">난이도 선택</label>
+              <span class="pool-notice is-hidden" id="pool-fallback-notice"></span>
+            </div>
+            <div class="tier-grid" role="radiogroup" aria-label="난이도 선택" id="tier-selector">
+              <button type="button" class="tier-card is-selected" data-tier="1" role="radio" aria-checked="true">
+                <span class="tier-title">쉬움</span>
+                <span class="tier-count tabular" id="tier-count-1">주요 50개국</span>
+              </button>
+              <button type="button" class="tier-card" data-tier="2" role="radio" aria-checked="false">
+                <span class="tier-title">보통</span>
+                <span class="tier-count tabular" id="tier-count-2">100개국</span>
+              </button>
+              <button type="button" class="tier-card" data-tier="3" role="radio" aria-checked="false">
+                <span class="tier-title">전체</span>
+                <span class="tier-count tabular" id="tier-count-3">197개국</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="start-footer">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-start-game">
+            <span class="btn-main-text">게임 시작</span>
+            <span class="btn-sub-text tabular" id="start-btn-sub">(10문제 · 목숨 3개)</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-review is-hidden" id="btn-start-review">
+            <span class="review-fire" aria-hidden="true">🔥</span>
+            <span>오답 복습 모드</span>
+            <span class="review-count-pill tabular" id="review-count-pill">0개국</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- =====================================================
+           02. PLAY SCREEN
+      ===================================================== -->
+      <section class="screen screen-play" id="screen-play" aria-label="퀴즈 플레이 화면">
+        <header class="play-topbar">
+          <button type="button" class="icon-pill-btn" id="btn-quit-game" aria-label="메인으로 나가기">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>나가기</span>
+          </button>
+
+          <div class="play-progress-wrap">
+            <div class="play-progress-top">
+              <span class="play-mode-badge is-hidden" id="play-review-badge">오답 복습</span>
+              <span class="play-progress-text tabular" id="play-progress-text">1 / 10</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="play-progress-fill" style="width: 10%"></div>
+            </div>
+          </div>
+
+          <div class="play-status-right">
+            <div class="hearts-row" id="play-hearts" aria-label="남은 목숨"></div>
+            <button type="button" class="hint-pill-btn" id="btn-use-hint" aria-label="힌트 보기 (단축키 H)">
+              <span aria-hidden="true">💡</span>
+              <span>힌트</span>
+              <span class="tabular" id="hint-count-text">3</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="play-body">
+          <!-- Question Card -->
+          <div class="question-card" id="question-card">
+            <!-- Flag -> Name prompt -->
+            <div class="question-flag-mode" id="question-flag-mode">
+              <div class="flag-stage">
+                <div class="flag-slot flag-slot-lg">
+                  <img id="question-flag-img" class="flag-img" src="" alt="문제 국기" />
+                </div>
+              </div>
+              <p class="question-prompt">이 국기는 어느 나라일까요?</p>
+            </div>
+
+            <!-- Name -> Flag prompt -->
+            <div class="question-name-mode is-hidden" id="question-name-mode">
+              <span class="region-badge" id="question-region-badge">유럽</span>
+              <h2 class="question-country-name" id="question-country-name">에스토니아</h2>
+              <p class="question-prompt">이 나라의 국기를 찾아보세요</p>
+            </div>
+          </div>
+
+          <!-- Hint Banner -->
+          <div class="hint-banner is-hidden" id="hint-banner" role="status" aria-live="polite">
+            <span class="hint-banner-icon" aria-hidden="true">💡</span>
+            <p class="hint-banner-text" id="hint-banner-text"></p>
+          </div>
+
+          <!-- Choices Container -->
+          <div class="choices-container" id="choices-container" role="list" aria-label="보기 목록"></div>
+        </div>
+
+        <footer class="play-shortcuts" aria-hidden="true">
+          <span><kbd>1</kbd>–<kbd>4</kbd> 보기 선택</span>
+          <span><kbd>H</kbd> 힌트</span>
+          <span><kbd>Enter</kbd> 다음 문제</span>
+        </footer>
+      </section>
+
+      <!-- =====================================================
+           04. RESULT SCREEN
+      ===================================================== -->
+      <section class="screen screen-result" id="screen-result" aria-label="퀴즈 결과 화면">
+        <header class="result-header">
+          <h2 class="screen-title">퀴즈 결과</h2>
+        </header>
+
+        <div class="result-body">
+          <div class="result-hero">
+            <div class="result-score tabular" id="result-score">8 / 10</div>
+            <div class="result-badge-row">
+              <span class="result-status-badge" id="result-status-badge">🎉 8개국 클리어!</span>
+            </div>
+            <div class="result-meta-row">
+              <div class="result-hearts" id="result-hearts" aria-label="남은 목숨"></div>
+              <span class="result-unlock-pill tabular" id="result-unlock-pill">+3 신규 도감 해금</span>
+            </div>
+          </div>
+
+          <!-- Wrong review list -->
+          <div class="result-section">
+            <h3 class="section-heading" id="result-review-heading">이번 판 오답 복습</h3>
+            <div class="result-wrong-list" id="result-wrong-list"></div>
+          </div>
+
+          <!-- Dex progress -->
+          <div class="result-dex-card">
+            <div class="result-dex-top">
+              <span class="result-dex-label">나의 도감 진행률</span>
+              <span class="result-dex-stat tabular" id="result-dex-stat">0 / 197 (0%)</span>
+            </div>
+            <div class="progress-track progress-track-md">
+              <div class="progress-fill" id="result-dex-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="result-footer">
+          <button type="button" class="btn btn-primary is-hidden" id="btn-retry-wrong">틀린 문제만 다시 풀기</button>
+          <button type="button" class="btn btn-secondary" id="btn-play-again">다시 도전</button>
+          <button type="button" class="btn btn-ghost" id="btn-go-home">메인으로</button>
+        </footer>
+      </section>
+
+      <!-- =====================================================
+           05. ENCYCLOPEDIA (DEX) SCREEN
+      ===================================================== -->
+      <section class="screen screen-dex" id="screen-dex" aria-label="국기 도감 화면">
+        <header class="dex-header">
+          <div class="dex-header-top">
+            <button type="button" class="icon-pill-btn" id="btn-dex-back" aria-label="시작 화면으로 돌아가기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>뒤로</span>
+            </button>
+            <h2 class="screen-title">국기 도감</h2>
+            <span class="dex-header-stat tabular" id="dex-header-stat">0 / 197</span>
+          </div>
+
+          <div class="dex-progress-wrap">
+            <div class="progress-track progress-track-sm">
+              <div class="progress-fill" id="dex-progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="dex-progress-pct tabular" id="dex-progress-pct">0%</span>
+          </div>
+
+          <!-- Search -->
+          <div class="dex-search-wrap">
+            <svg class="dex-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="dex-search-input" class="dex-search-input" placeholder="국가명 또는 수도 검색..." autocomplete="off" />
+            <button type="button" class="dex-search-clear is-hidden" id="btn-dex-search-clear" aria-label="검색어 지우기">✕</button>
+          </div>
+
+          <!-- Region tabs -->
+          <div class="dex-region-tabs" id="dex-region-tabs" role="tablist" aria-label="도감 대륙 필터">
+            <button type="button" class="dex-tab is-selected" data-region="전체" role="tab" aria-selected="true">전체</button>
+            <button type="button" class="dex-tab" data-region="아시아" role="tab" aria-selected="false">아시아</button>
+            <button type="button" class="dex-tab" data-region="유럽" role="tab" aria-selected="false">유럽</button>
+            <button type="button" class="dex-tab" data-region="아프리카" role="tab" aria-selected="false">아프리카</button>
+            <button type="button" class="dex-tab" data-region="아메리카" role="tab" aria-selected="false">아메리카</button>
+            <button type="button" class="dex-tab" data-region="오세아니아" role="tab" aria-selected="false">오세아니아</button>
+          </div>
+
+          <!-- Status filters -->
+          <div class="dex-status-row" id="dex-status-filters" role="group" aria-label="수집 상태 필터">
+            <button type="button" class="status-pill is-selected" data-status="all">전체</button>
+            <button type="button" class="status-pill" data-status="unlocked">수집함</button>
+            <button type="button" class="status-pill" data-status="locked">미수집</button>
+            <button type="button" class="status-pill" data-status="wrong">자주 틀림</button>
+          </div>
+        </header>
+
+        <div class="dex-body">
+          <div class="dex-grid" id="dex-grid" role="list"></div>
+          <div class="dex-empty is-hidden" id="dex-empty">
+            <p class="dex-empty-title">조건에 맞는 국가가 없어요</p>
+            <p class="dex-empty-sub">다른 필터나 검색어를 선택해 보세요.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================
+       03. WRONG ANSWER COMPARISON SHEET / MODAL
+  ===================================================== -->
+  <div class="modal-backdrop is-hidden" id="wrong-modal" role="dialog" aria-modal="true" aria-labelledby="wrong-modal-title">
+    <div class="sheet-card" id="wrong-sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h3 class="sheet-title" id="wrong-modal-title">앗, 틀렸어요! 💔 (남은 목숨 2)</h3>
+
+      <div class="compare-grid">
+        <div class="compare-card compare-card-wrong">
+          <span class="compare-label compare-label-wrong">내가 고른 국기</span>
+          <div class="flag-slot flag-slot-sm">
+            <img id="wrong-chosen-img" class="flag-img" src="" alt="내가 고른 국기" />
+          </div>
+          <span class="compare-name" id="wrong-chosen-name">아일랜드</span>
+        </div>
+
+        <div class="compare-card compare-card-correct">
+          <span class="compare-label compare-label-correct">정답 국기</span>
+          <div class="flag-slot flag-slot-sm">
+            <img id="wrong-correct-img" class="flag-img" src="" alt="정답 국기" />
+          </div>
+          <span class="compare-name" id="wrong-correct-name">코트디부아르</span>
+        </div>
+      </div>
+
+      <div class="similar-alert is-hidden" id="wrong-similar-alert">
+        <span aria-hidden="true">⚠️</span>
+        <span id="wrong-similar-text">자주 헷갈리는 닮은꼴 국기예요! 색상과 문양을 비교해 보세요.</span>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-box-header">
+          <span class="tip-box-label">💡 암기 팁</span>
+          <span class="tip-meta-tag" id="wrong-meta-tag">아프리카 · 수도 야무수크로</span>
+        </div>
+        <p class="tip-box-body" id="wrong-tip-text"></p>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="btn-next-question">다음 문제로 →</button>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       DEX DETAIL MODAL
+  ===================================================== -->
+  <div class="modal-backdrop modal-backdrop-center is-hidden" id="dex-detail-modal" role="dialog" aria-modal="true" aria-labelledby="dex-detail-name">
+    <div class="detail-card">
+      <button type="button" class="detail-close-btn" id="btn-close-dex-detail" aria-label="상세 팝업 닫기">✕</button>
+
+      <div class="detail-flag-wrap">
+        <div class="flag-slot flag-slot-md">
+          <img id="dex-detail-img" class="flag-img" src="" alt="국기 상세" />
+        </div>
+      </div>
+
+      <div class="detail-head">
+        <h3 class="detail-name" id="dex-detail-name">대한민국</h3>
+        <div class="detail-tags">
+          <span class="detail-tag" id="dex-detail-region">아시아</span>
+          <span class="detail-tag" id="dex-detail-capital">수도: 서울</span>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-box-header">
+          <span class="tip-box-label">💡 암기 팁</span>
+        </div>
+        <p class="tip-box-body" id="dex-detail-tip"></p>
+      </div>
+
+      <div class="detail-clues">
+        <div class="detail-clue-row">
+          <span class="detail-clue-k">지리 힌트</span>
+          <span class="detail-clue-v" id="dex-detail-clue-geo"></span>
+        </div>
+        <div class="detail-clue-row">
+          <span class="detail-clue-k">국기 특징</span>
+          <span class="detail-clue-v" id="dex-detail-clue-flag"></span>
+        </div>
+      </div>
+
+      <div class="detail-stats" id="dex-detail-stats">
+        <div class="stat-cell">
+          <span class="stat-label">정답</span>
+          <span class="stat-val stat-val-correct tabular" id="dex-stat-correct">0회</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">오답</span>
+          <span class="stat-val stat-val-wrong tabular" id="dex-stat-wrong">0회</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">정답률</span>
+          <span class="stat-val tabular" id="dex-stat-rate">-</span>
+        </div>
+      </div>
+
+      <div class="detail-similar-section" id="dex-detail-similar-section">
+        <span class="detail-similar-title">헷갈리기 쉬운 국기</span>
+        <div class="detail-similar-list" id="dex-detail-similar-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(() => {
+'use strict';
+// Auto-generated by scripts/merge-db.mjs from data/regions/*.js
+// Total countries: 197
+const COUNTRIES = [
+  {
+    "code": "kr",
+    "name": "대한민국",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "서울",
+    "clueGeo": "한반도 남쪽, K-팝과 반도체 강국 (수도: 서울)",
+    "clueFlag": "흰 바탕 정중앙 빨강·파랑 태극 문양, 네 모서리에 검은 건곤감리 4괘",
+    "tip": "흰 바탕 + 중앙 빨강·파랑 태극 + 네 귀퉁이 4괘! 전 세계에서 가장 독보적인 태극기.",
+    "similar": [
+      "jp",
+      "kp",
+      "mn",
+      "pw"
+    ]
+  },
+  {
+    "code": "kp",
+    "name": "북한",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "평양",
+    "clueGeo": "한반도 북쪽, 백두산과 대동강이 위치한 나라 (수도: 평양)",
+    "clueFlag": "위아래 파랑·얇은 하양·가운데 넓은 빨강 가로줄, 왼쪽 흰 원 안에 빨간 별 1개",
+    "tip": "코스타리카(가운데 빨강)와 줄무늬 색은 비슷하지만, 왼쪽에 흰 원 + 빨간 별이 찍혀 있으면 북한(인공기).",
+    "similar": [
+      "cr",
+      "th",
+      "la",
+      "cu"
+    ]
+  },
+  {
+    "code": "jp",
+    "name": "일본",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "도쿄",
+    "clueGeo": "동아시아의 섬나라, 후지산과 신칸센·스시로 유명 (수도: 도쿄)",
+    "clueFlag": "흰 바탕 정중앙에 선명한 빨간 원(일장기)",
+    "tip": "흰 바탕 빨간 원 = 일본! 바탕이 초록이면 방글라데시, 바탕이 하늘색에 노란 원이면 팔라우.",
+    "similar": [
+      "bd",
+      "pw",
+      "kr"
+    ]
+  },
+  {
+    "code": "cn",
+    "name": "중국",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "베이징",
+    "clueGeo": "만리장성과 판다, 세계 최상위 인구와 면적의 동아시아 대국 (수도: 베이징)",
+    "clueFlag": "빨간 바탕 왼쪽 위 큰 노란 별 1개와 이를 둘러싼 작은 노란 별 4개",
+    "tip": "베트남은 중앙에 큰 별 1개, 중국은 왼쪽 구석에 큰 별 1개 + 작은 별 4개(오성홍기)!",
+    "similar": [
+      "vn",
+      "tw",
+      "kg",
+      "tr"
+    ]
+  },
+  {
+    "code": "tw",
+    "name": "대만",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "타이베이",
+    "clueGeo": "동아시아의 섬, 버블티·야시장과 세계 최대 파운드리 반도체 산업 (수도: 타이베이)",
+    "clueFlag": "빨간 바탕 왼쪽 위 파란 직사각형 안에 12갈래 빛줄기의 흰 태양",
+    "tip": "사모아와 레이아웃이 똑같지만 파란 칸 안에 별 5개 대신 \"12갈래 흰 태양(청천백일)\"이 있으면 대만!",
+    "similar": [
+      "ws",
+      "cn",
+      "mm",
+      "cl"
+    ]
+  },
+  {
+    "code": "mn",
+    "name": "몽골",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "울란바토르",
+    "clueGeo": "칭기즈 칸의 후예, 광활한 초원과 게르 유목 문화 (수도: 울란바토르)",
+    "clueFlag": "빨강·파랑·빨강 세로 3색기, 왼쪽 빨간 줄에 노란 소욤보(불꽃·해·달·태극) 문양",
+    "tip": "빨-파-빨 세로 3줄 왼쪽에 세로로 길쭉한 황금 전통 문양(소욤보)이 서 있으면 몽골!",
+    "similar": [
+      "kz",
+      "kg",
+      "kp",
+      "kr"
+    ]
+  },
+  {
+    "code": "vn",
+    "name": "베트남",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "하노이",
+    "clueGeo": "동남아 인도차이나반도 동쪽, 쌀국수와 하롱베이로 유명 (수도: 하노이)",
+    "clueFlag": "빨간 바탕 정중앙에 커다란 노란 별 1개",
+    "tip": "중국은 별 5개가 왼쪽 구석에 몰려 있고, 베트남은 큼직한 노란 별 딱 1개가 정중앙에 당당히 자리해요.",
+    "similar": [
+      "cn",
+      "ma",
+      "so",
+      "mm"
+    ]
+  },
+  {
+    "code": "th",
+    "name": "태국",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "방콕",
+    "clueGeo": "동남아 유일의 비식민지 왕국, 팟타이와 불교 사원으로 유명 (수도: 방콕)",
+    "clueFlag": "빨강·하양·두꺼운 파랑·하양·빨강 5단 가로 줄무늬",
+    "tip": "코스타리카와 정반대 색 배치! 가운데 굵은 줄이 \"파랑\"이면 태국(파란 바다 휴양지), 빨강이면 코스타리카.",
+    "similar": [
+      "cr",
+      "kp",
+      "la",
+      "kh"
+    ]
+  },
+  {
+    "code": "ph",
+    "name": "필리핀",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "마닐라",
+    "clueGeo": "7,600여 개 섬으로 이루어진 동남아 군도 국가, 보라카이·세부 휴양지 (수도: 마닐라)",
+    "clueFlag": "위쪽 파랑·아래쪽 빨강 2등분, 왼쪽 흰 삼각형 안에 8갈래 노란 태양과 별 3개",
+    "tip": "체코와 닮았지만 왼쪽 삼각형이 흰색이고 그 안에 노란 태양 + 별 3개가 꽉 차 있으면 필리핀! (전시엔 빨강이 위로 뒤집힘)",
+    "similar": [
+      "cz",
+      "cu",
+      "my",
+      "dj"
+    ]
+  },
+  {
+    "code": "id",
+    "name": "인도네시아",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "자카르타",
+    "clueGeo": "발리섬과 1만 7천여 개 섬으로 이루어진 세계 최대 군도 국가 (수도: 자카르타)",
+    "clueFlag": "위쪽 빨강·아래쪽 하양 가로 2색기 (2:3 표준 비율)",
+    "tip": "폴란드(위 하양)와 반대, 모나코(4:5 뭉툭함)보다 가로가 길쭉한 2:3 비율! 빨강이 위면 적도의 뜨거운 인도네시아.",
+    "similar": [
+      "mc",
+      "pl",
+      "sg",
+      "my"
+    ]
+  },
+  {
+    "code": "my",
+    "name": "말레이시아",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "쿠알라룸푸르",
+    "clueGeo": "말레이반도와 보르네오섬 일부에 걸친 나라, 페트로나스 트윈타워 (수도: 쿠알라룸푸르)",
+    "clueFlag": "빨강·하양 14개 가로줄, 왼쪽 위 파란 칸 안에 노란 초승달과 14각 별",
+    "tip": "미국 성조기에서 별 50개 대신 \"노란 초승달 + 태양 같은 별\"을 넣으면 이슬람권 말레이시아!",
+    "similar": [
+      "us",
+      "lr",
+      "sg",
+      "id"
+    ]
+  },
+  {
+    "code": "sg",
+    "name": "싱가포르",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "싱가포르",
+    "clueGeo": "말레이반도 남단의 초현대적 도시국가, 머라이언상과 마리나베이샌즈로 유명",
+    "clueFlag": "위쪽 빨강·아래쪽 하양 가로 2색기, 왼쪽 위 빨간 칸에 흰 초승달과 오각형으로 배치된 별 5개",
+    "tip": "인도네시아 국기(빨-흰) 왼쪽 위 구석에 흰 초승달과 작은 별 5개를 콕 찍어 놓으면 바로 이웃나라 싱가포르!",
+    "similar": [
+      "id",
+      "mc",
+      "tr",
+      "my"
+    ]
+  },
+  {
+    "code": "mm",
+    "name": "미얀마",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "네피도",
+    "clueGeo": "황금 불탑 쉐다곤 파고다와 바간 유적이 있는 동남아 국가 (수도: 네피도)",
+    "clueFlag": "노랑·초록·빨강 가로 3색기 정중앙에 큼직한 흰 별 1개",
+    "tip": "리투아니아(노-초-빨)와 색이 똑같지만, 한가운데에 큼지막한 흰 별 하나가 겹쳐 있으면 미얀마!",
+    "similar": [
+      "lt",
+      "gh",
+      "bo",
+      "vn"
+    ]
+  },
+  {
+    "code": "kh",
+    "name": "캄보디아",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "프놈펜",
+    "clueGeo": "세계 최대 사원 유적 앙코르와트가 있는 인도차이나반도 국가 (수도: 프놈펜)",
+    "clueFlag": "파랑·넓은 빨강·파랑 가로 3줄, 가운데 빨간 띠에 흰색 앙코르와트 사원 그림",
+    "tip": "가운데 넓은 빨간 띠에 3개 첨탑이 솟은 \"앙코르와트 사원\" 그림이 떡하니 그려져 있으면 1초 만에 캄보디아!",
+    "similar": [
+      "la",
+      "th",
+      "af",
+      "kp"
+    ]
+  },
+  {
+    "code": "la",
+    "name": "라오스",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "비엔티안",
+    "clueGeo": "동남아시아 유일의 내륙국, 메콩강과 루앙프라방의 여유로운 도시 (수도: 비엔티안)",
+    "clueFlag": "빨강·넓은 남색·빨강 가로 3줄 정중앙에 커다란 흰 보름달 원",
+    "tip": "빨-파-빨 가로줄 한가운데에 둥근 흰 보름달(메콩강에 뜬 달)이 떠 있으면 라오스! 캄보디아(빨강이 중앙)와 색 반대.",
+    "similar": [
+      "kh",
+      "th",
+      "kp",
+      "jp"
+    ]
+  },
+  {
+    "code": "bn",
+    "name": "브루나이",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "반다르스리브가완",
+    "clueGeo": "보르네오섬 북부의 석유 부국이자 이슬람 술탄 왕국 (수도: 반다르스리브가완)",
+    "clueFlag": "노란 바탕에 흰·검정 대각선 띠(\\)가 가로지르고 정중앙에 빨간 왕실 문장",
+    "tip": "샛노란 바탕 + 흰·검정 사선 띠 + 가운데 빨간 양산·초승달 문장! 이 화려한 노란 깃발은 브루나이만의 시그니처.",
+    "similar": [
+      "pg",
+      "my",
+      "tt",
+      "tl"
+    ]
+  },
+  {
+    "code": "tl",
+    "name": "동티모르",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "딜리",
+    "clueGeo": "21세기 최초의 독립국(2002년), 인도네시아 동쪽 티모르섬 동부에 위치 (수도: 딜리)",
+    "clueFlag": "빨간 바탕 왼쪽에 노란 삼각형과 겹친 검은 삼각형, 그 안에 기울어진 흰 별 1개",
+    "tip": "빨간 바탕 왼쪽에서 노란 삼각형 안에 검은 삼각형이 겹쳐 나오고 흰 별이 콕 박힌 2중 삼각형 = 동티모르.",
+    "similar": [
+      "pg",
+      "gy",
+      "cu",
+      "mz"
+    ]
+  },
+  {
+    "code": "in",
+    "name": "인도",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "뉴델리",
+    "clueGeo": "세계 최대 인구 대국, 타지마할과 카레·볼리우드의 나라 (수도: 뉴델리)",
+    "clueFlag": "주황·하양·초록 가로 3색기 정중앙에 24개 살이 있는 남색 수레바퀴(아소카 차크라)",
+    "tip": "니제르(주황 동그라미)와 헷갈리지 말 것! 가운데가 파란 \"24살 수레바퀴\"면 인도, 주황 점이면 니제르.",
+    "similar": [
+      "ne",
+      "ie",
+      "ci",
+      "hu"
+    ]
+  },
+  {
+    "code": "pk",
+    "name": "파키스탄",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "이슬라마바드",
+    "clueGeo": "인도 서쪽의 남아시아 대국, K2 봉우리와 인더스 문명 유적지 (수도: 이슬라마바드)",
+    "clueFlag": "왼쪽 1/4 하양, 오른쪽 3/4 짙은 초록 바탕에 기울어진 흰 초승달과 별",
+    "tip": "튀르키예(빨강)가 아닌 짙은 초록 바탕에 흰 초승달·별, 그리고 왼쪽에 하얀 세로 기둥이 붙어 있으면 파키스탄!",
+    "similar": [
+      "dz",
+      "mr",
+      "tr",
+      "sa"
+    ]
+  },
+  {
+    "code": "bd",
+    "name": "방글라데시",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "다카",
+    "clueGeo": "갠지스강 삼각주에 자리한 인구 밀도 최상위 남아시아 국가 (수도: 다카)",
+    "clueFlag": "짙은 초록 바탕에 중심보다 약간 왼쪽으로 치우친 빨간 원",
+    "tip": "일본 일장기의 흰 바탕을 짙은 초록으로 칠하고 빨간 원을 왼쪽으로 살짝 밀면 방글라데시!",
+    "similar": [
+      "jp",
+      "pw",
+      "pk",
+      "in"
+    ]
+  },
+  {
+    "code": "lk",
+    "name": "스리랑카",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "스리자야와르데네푸라코테",
+    "clueGeo": "인도 남동쪽의 눈물방울 모양 섬나라, 실론 홍차의 본고장 (수도: 스리자야와르데네푸라코테)",
+    "clueFlag": "노란 테두리 안에 왼쪽 초록·주황 세로줄, 오른쪽 적갈색 칸에 칼을 든 황금 사자",
+    "tip": "황금 테두리 안에 칼을 번쩍 든 황금 사자 그림! 왼쪽에 초록·주황 띠가 나란히 붙은 화려한 깃발은 스리랑카.",
+    "similar": [
+      "bt",
+      "in",
+      "mv",
+      "me"
+    ]
+  },
+  {
+    "code": "np",
+    "name": "네팔",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "카트만두",
+    "clueGeo": "세계 최고봉 에베레스트와 히말라야산맥의 나라 (수도: 카트만두)",
+    "clueFlag": "전 세계 유일의 비사각형(이중 삼각형) 깃발, 파란 테두리 빨간 바탕에 흰 달과 해",
+    "tip": "세상에서 유일하게 네모가 아닌 \"뾰족한 삼각형 2개(히말라야 산봉우리)\" 모양! 형태만 봐도 0.1초 만에 네팔.",
+    "similar": [
+      "bt",
+      "lk",
+      "in",
+      "ch"
+    ]
+  },
+  {
+    "code": "bt",
+    "name": "부탄",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "팀부",
+    "clueGeo": "국민총행복지수(GNH)로 유명한 히말라야의 불교 왕국 (수도: 팀부)",
+    "clueFlag": "노랑·주황 대각선 분할 바탕 위에 보석을 쥔 커다란 흰 용(드룩)",
+    "tip": "노랑·주황 사선 바탕을 가로질러 길쭉한 \"하얀 천둥용\"이 꿈틀거리며 올라가고 있으면 100% 부탄!",
+    "similar": [
+      "lk",
+      "np",
+      "pg",
+      "cn"
+    ]
+  },
+  {
+    "code": "mv",
+    "name": "몰디브",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "말레",
+    "clueGeo": "인도양의 수상 방갈로와 산호초로 유명한 신혼여행 성지 (수도: 말레)",
+    "clueFlag": "넓은 빨간 액자 테두리 안에 짙은 초록 직사각형, 그 중앙에 흰 초승달",
+    "tip": "모리타니·알제리와 달리 별 없이 \"흰 초승달 딱 하나\"가 초록 네모 안에 들어가 있고 빨간 액자로 둘려 있으면 몰디브.",
+    "similar": [
+      "mr",
+      "dz",
+      "pk",
+      "tr"
+    ]
+  },
+  {
+    "code": "af",
+    "name": "아프가니스탄",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "카불",
+    "clueGeo": "중앙아시아와 남아시아를 잇는 힌두쿠시 산악 내륙국 (수도: 카불)",
+    "clueFlag": "흰 바탕에 검은 아랍어 신앙고백(샤하다) 서예가 길게 적힌 깃발 (또는 검·빨·초 3색기)",
+    "tip": "사우디아라비아는 초록 바탕 흰 글씨+칼, 현재 아프가니스탄은 흰 바탕에 검은 아랍어 캘리그래피(또는 검·빨·초 3색)로 구별!",
+    "similar": [
+      "sa",
+      "ir",
+      "iq",
+      "pk"
+    ]
+  },
+  {
+    "code": "kz",
+    "name": "카자흐스탄",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "아스타나",
+    "clueGeo": "세계 최대 면적의 내륙국, 바이코누르 우주발사기지 보유 (수도: 아스타나)",
+    "clueFlag": "맑은 하늘색 바탕 정중앙에 노란 태양과 날개 편 독수리, 왼쪽에 전통 문양 띠",
+    "tip": "청명한 하늘색 바탕에 황금 태양 아래 독수리가 날아오르고 왼쪽에 금빛 세로 자수 문양이 있으면 카자흐스탄!",
+    "similar": [
+      "kg",
+      "uz",
+      "ua",
+      "mn"
+    ]
+  },
+  {
+    "code": "uz",
+    "name": "우즈베키스탄",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "타슈켄트",
+    "clueGeo": "사마르칸트·부하라 등 실크로드 오아시스 도시의 중심지 (수도: 타슈켄트)",
+    "clueFlag": "파랑·하양·초록 가로 3줄 사이 얇은 빨간 선, 왼쪽 위 흰 초승달과 별 12개",
+    "tip": "시에라리온(파-흰-초)과 색은 비슷하지만 줄 사이에 얇은 빨간 실선이 있고, 왼쪽 위에 초승달 + 별 12개가 3줄로 정렬되어 있어요.",
+    "similar": [
+      "sl",
+      "az",
+      "kz",
+      "tm"
+    ]
+  },
+  {
+    "code": "kg",
+    "name": "키르기스스탄",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "비슈케크",
+    "clueGeo": "톈산산맥과 이식쿨 호수로 \"중앙아시아의 스위스\"라 불림 (수도: 비슈케크)",
+    "clueFlag": "빨간 바탕 정중앙에 노란 태양(40갈래 빛)과 그 안의 X자 격자(유르트 천장)",
+    "tip": "빨간 바탕 가운데 노란 태양이 마치 \"노란 테니스공/엑스박스(Xbox) 로고\"처럼 보이면 키르기스스탄! (전통 천막 천장 문양)",
+    "similar": [
+      "mk",
+      "kz",
+      "tr",
+      "vn"
+    ]
+  },
+  {
+    "code": "tj",
+    "name": "타지키스탄",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "두샨베",
+    "clueGeo": "파미르 고원이 국토의 90% 이상을 차지하는 중앙아시아 산악 내륙국 (수도: 두샨베)",
+    "clueFlag": "빨강·넓은 하양·초록 가로 3색기 가운데 노란 왕관과 그 위 아치형 별 7개",
+    "tip": "헝가리·이란과 같은 빨-흰-초 가로 배열이지만 가운데 흰 줄이 넓고 금빛 왕관 위에 별 7개가 반원처럼 떠 있으면 타지키스탄.",
+    "similar": [
+      "ir",
+      "hu",
+      "uz",
+      "tm"
+    ]
+  },
+  {
+    "code": "tm",
+    "name": "투르크메니스탄",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "아시가바트",
+    "clueGeo": "카라쿰 사막의 \"지옥의 문\" 가스 분화구와 풍부한 천연가스 보유 (수도: 아시가바트)",
+    "clueFlag": "초록 바탕 왼쪽 세로 빨간 띠 안에 5개의 전통 카펫 문양, 옆에 흰 초승달과 별 5개",
+    "tip": "벨라루스처럼 왼쪽에 패턴 띠가 있지만, 초록 바탕 + 5개 빨간 카펫(양탄자) 무늬가 세로로 늘어서 있으면 투르크메니스탄!",
+    "similar": [
+      "by",
+      "uz",
+      "pk",
+      "mr"
+    ]
+  },
+  {
+    "code": "tr",
+    "name": "튀르키예",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "앙카라",
+    "clueGeo": "유럽과 아시아를 잇는 보스포루스 해협, 카파도키아와 케밥의 나라 (수도: 앙카라)",
+    "clueFlag": "선명한 빨간 바탕에 커다란 흰 초승달과 5각 별 1개",
+    "tip": "튀니지와 쌍둥이! 튀니지는 초승달이 흰 동그라미 안에 갇혀 있지만, 튀르키예는 빨간 바탕 위에 흰 초승달·별이 시원하게 바로 떠 있어요.",
+    "similar": [
+      "tn",
+      "sg",
+      "dz",
+      "cn"
+    ]
+  },
+  {
+    "code": "sa",
+    "name": "사우디아라비아",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "리야드",
+    "clueGeo": "아라비아반도 최대 국가, 이슬람 성지 메카·메디나와 세계 최대 산유국 (수도: 리야드)",
+    "clueFlag": "짙은 초록 바탕에 흰 아랍어 신앙고백 글씨와 그 아래 길게 놓인 흰 칼",
+    "tip": "초록 바탕에 흰 아랍어 글씨 + 아래쪽 기다란 흰 칼 한 자루! 색과 칼 모양만으로 1초 컷 사우디아라비아.",
+    "similar": [
+      "af",
+      "pk",
+      "ir",
+      "iq"
+    ]
+  },
+  {
+    "code": "ir",
+    "name": "이란",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "테헤란",
+    "clueGeo": "고대 페르시아 제국의 후예, 세계적 석유·천연가스 보유 중동 대국 (수도: 테헤란)",
+    "clueFlag": "초록·하양·빨강 가로 3색기, 줄 경계선에 아랍어 무늬와 중앙 빨간 튤립 모양 국장",
+    "tip": "헝가리(빨-흰-초)와 위아래가 반대(초-흰-빨)! 가운데 빨간 튤립처럼 생긴 아랍어 문양과 줄 경계의 기하학 무늬가 특징.",
+    "similar": [
+      "tj",
+      "hu",
+      "iq",
+      "bg"
+    ]
+  },
+  {
+    "code": "iq",
+    "name": "이라크",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "바그다드",
+    "clueGeo": "티그리스·유프라테스강 사이의 메소포타미아 문명 발상지 (수도: 바그다드)",
+    "clueFlag": "빨강·하양·검정 가로 3색기 가운데 흰 줄에 초록 아랍어 글씨(\"알라후 아크바르\")",
+    "tip": "아랍 3색기(빨-흰-검) 4형제 구별법: 가운데가 초록 \"글씨\"면 이라크, 금빛 독수리면 이집트, 별 2~3개면 시리아, 비어 있으면 예멘!",
+    "similar": [
+      "eg",
+      "sy",
+      "ye",
+      "sd"
+    ]
+  },
+  {
+    "code": "il",
+    "name": "이스라엘",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "예루살렘",
+    "clueGeo": "지중해 동쪽 연안, 사해와 IT 스타트업 강국으로 알려짐 (수도: 예루살렘)",
+    "clueFlag": "흰 바탕 위아래 파란 가로선 2개, 정중앙에 파란 육망성(다윗의 별)",
+    "tip": "흰 바탕 위아래 파란 띠 + 한가운데 육각형 별(다윗의 별 ✡)! 유대교 전통 숄 모양에서 따온 이스라엘.",
+    "similar": [
+      "gr",
+      "fi",
+      "hn",
+      "ar"
+    ]
+  },
+  {
+    "code": "ps",
+    "name": "팔레스타인",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "동예루살렘",
+    "clueGeo": "서안지구와 가자지구로 이루어진 중동 지중해 연안의 유엔 옵서버 국가 (수도: 동예루살렘)",
+    "clueFlag": "검정·하양·초록 가로 3줄 왼쪽에 빨간 삼각형",
+    "tip": "요르단과 완전 쌍둥이! 빨간 삼각형 안에 \"흰 별\"이 없으면 팔레스타인, 흰 7각 별이 있으면 요르단. 수단은 위가 빨강!",
+    "similar": [
+      "jo",
+      "sd",
+      "kw",
+      "ae"
+    ]
+  },
+  {
+    "code": "ae",
+    "name": "아랍에미리트",
+    "region": "아시아",
+    "tier": 1,
+    "capital": "아부다비",
+    "clueGeo": "두바이 부르즈 할리파와 7개 토후국이 연합한 중동 부국 (수도: 아부다비)",
+    "clueFlag": "왼쪽 세로 빨간 띠, 오른쪽에 초록·하양·검정 가로 3줄",
+    "tip": "쿠웨이트(왼쪽 검은 사다리꼴)·팔레스타인(빨간 삼각형)과 구별! 왼쪽이 깔끔한 \"빨간 직사각형 세로 띠\"면 아랍에미리트.",
+    "similar": [
+      "kw",
+      "ps",
+      "jo",
+      "om"
+    ]
+  },
+  {
+    "code": "qa",
+    "name": "카타르",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "도하",
+    "clueGeo": "2022년 월드컵 개최국, 페르시아만 반도의 천연가스 부국 (수도: 도하)",
+    "clueFlag": "왼쪽 하양·오른쪽 짙은 적갈색(마룬)이 9개 톱니 모양으로 맞물린 매우 긴 깃발",
+    "tip": "바레인과 톱니 쌍둥이! 색이 어두운 적갈색(와인색)이고, 톱니가 9개로 더 촘촘하며 깃발 자체가 엄청 길쭉(11:28)하면 카타르.",
+    "similar": [
+      "bh",
+      "lv",
+      "om",
+      "ae"
+    ]
+  },
+  {
+    "code": "kw",
+    "name": "쿠웨이트",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "쿠웨이트시티",
+    "clueGeo": "페르시아만 북서쪽 끝의 중동 산유국, 1990년 걸프전의 무대이자 타워 랜드마크 보유",
+    "clueFlag": "초록·하양·빨강 가로 3줄 왼쪽에 검은 사다리꼴",
+    "tip": "왼쪽 도형이 삼각형이 아니라 끝이 잘린 \"검은 사다리꼴(입체 방 복도 느낌)\"이면 무조건 쿠웨이트!",
+    "similar": [
+      "ae",
+      "ps",
+      "jo",
+      "sd"
+    ]
+  },
+  {
+    "code": "bh",
+    "name": "바레인",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "마나마",
+    "clueGeo": "사우디아라비아 동쪽 페르시아만의 작은 섬 왕국, 진주 채취 역사 (수도: 마나마)",
+    "clueFlag": "왼쪽 하양·오른쪽 밝은 빨강이 5개의 큰 톱니 모양으로 맞물린 깃발",
+    "tip": "카타르와 톱니 쌍둥이! 밝은 빨간색에 큼직한 톱니가 딱 \"5개\"(이슬람 5대 기둥)면 바레인!",
+    "similar": [
+      "qa",
+      "om",
+      "ae",
+      "id"
+    ]
+  },
+  {
+    "code": "om",
+    "name": "오만",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "무스카트",
+    "clueGeo": "아라비아반도 남동쪽 끝, 호르무즈 해협을 마주한 술탄국 (수도: 무스카트)",
+    "clueFlag": "왼쪽 빨간 세로 띠(위에 칼·단검 문양)와 가운데 빨간 가로 띠가 T자형, 위 하양·아래 초록",
+    "tip": "아랍에미리트(왼쪽 빨간 띠)와 비슷하지만 빨간색이 가운데 줄까지 옆으로 뻗어 있고 왼쪽 위에 흰 칼 문양이 있으면 오만!",
+    "similar": [
+      "ae",
+      "kw",
+      "mg",
+      "by"
+    ]
+  },
+  {
+    "code": "ye",
+    "name": "예멘",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "사나",
+    "clueGeo": "아라비아반도 남서쪽 끝, 모카 커피의 발상지이자 소코트라섬 보유 (수도: 사나)",
+    "clueFlag": "빨강·하양·검정 가로 3색기 (문양 없음)",
+    "tip": "이집트(독수리)·이라크(글씨)·시리아(별)에서 가운데 문양을 싹 지워버린 깔끔한 빨-흰-검 3색기 = 예멘!",
+    "similar": [
+      "eg",
+      "iq",
+      "sy",
+      "nl"
+    ]
+  },
+  {
+    "code": "jo",
+    "name": "요르단",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "암만",
+    "clueGeo": "붉은 바위 도시 페트라와 와디럼 사막이 있는 중동 왕국 (수도: 암만)",
+    "clueFlag": "검정·하양·초록 가로 3줄 왼쪽 빨간 삼각형 안에 작은 흰 7각 별 1개",
+    "tip": "팔레스타인 국기의 빨간 삼각형 안에 \"흰 별 하나\"를 콕 찍어 넣으면 바로 이웃나라 요르단!",
+    "similar": [
+      "ps",
+      "sd",
+      "kw",
+      "ae"
+    ]
+  },
+  {
+    "code": "lb",
+    "name": "레바논",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "베이루트",
+    "clueGeo": "고대 페니키아의 중심지, 지중해 연안의 백향목 숲으로 유명 (수도: 베이루트)",
+    "clueFlag": "빨강·넓은 하양·빨강 가로 3줄 정중앙에 커다란 초록 삼나무(백향목)",
+    "tip": "오스트리아(빨-흰-빨)의 가운데 흰 줄을 넓히고 초록 크리스마스트리 같은 삼나무(백향목)를 심으면 레바논!",
+    "similar": [
+      "at",
+      "ca",
+      "pe",
+      "lv"
+    ]
+  },
+  {
+    "code": "sy",
+    "name": "시리아",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "다마스쿠스",
+    "clueGeo": "세계에서 가장 오래된 도시 중 하나를 수도로 둔 지중해 동부 국가 (수도: 다마스쿠스)",
+    "clueFlag": "가로 3색기 가운데 흰 줄에 나란히 놓인 별 문양 (아랍 3색기 계열)",
+    "tip": "아랍 가로 3색기 중 가운데 흰 줄에 \"별들이 가로로 나란히\" 박혀 있으면 시리아! (이집트는 독수리, 이라크는 글씨, 예멘은 무문장)",
+    "similar": [
+      "iq",
+      "eg",
+      "ye",
+      "ps"
+    ]
+  },
+  {
+    "code": "cy",
+    "name": "키프로스",
+    "region": "아시아",
+    "tier": 2,
+    "capital": "니코시아",
+    "clueGeo": "지중해 동부의 아프로디테 탄생 전설 섬나라, 남북으로 분단됨 (수도: 니코시아)",
+    "clueFlag": "흰 바탕 정중앙에 주황빛 구리색 섬 지도, 그 아래 교차된 초록 올리브 가지 2개",
+    "tip": "코소보와 함께 국기에 자기 나라 지도를 넣은 단 두 나라! 흰 바탕에 주황색 섬 지도 + 올리브 잎이면 키프로스.",
+    "similar": [
+      "xk",
+      "kr",
+      "lb",
+      "gr"
+    ]
+  },
+  {
+    "code": "ge",
+    "name": "조지아",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "트빌리시",
+    "clueGeo": "카프카스 산맥 남쪽, 8천 년 역사의 와인 발상지 (수도: 트빌리시)",
+    "clueFlag": "흰 바탕에 큰 빨간 십자가, 네 귀퉁이 칸마다 작은 빨간 십자가 1개씩(총 5개)",
+    "tip": "잉글랜드 국기(흰 바탕 큰 빨간 십자가)의 네 칸마다 작은 빨간 십자가를 하나씩 더 찍어 총 5개 십자가 = 조지아!",
+    "similar": [
+      "ch",
+      "to",
+      "dk",
+      "mt"
+    ]
+  },
+  {
+    "code": "am",
+    "name": "아르메니아",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "예레반",
+    "clueGeo": "세계 최초로 기독교를 국교로 받아들인 남카프카스 내륙국 (수도: 예레반)",
+    "clueFlag": "빨강·파랑·주황(살구색) 가로 3색기",
+    "tip": "콜롬비아(노-파-빨)를 위아래로 뒤집은 빨-파-주황 순서! 맨 아래 줄이 노랑보다 주황(살구색)에 가까우면 아르메니아.",
+    "similar": [
+      "co",
+      "ve",
+      "ec",
+      "az"
+    ]
+  },
+  {
+    "code": "az",
+    "name": "아제르바이잔",
+    "region": "아시아",
+    "tier": 3,
+    "capital": "바쿠",
+    "clueGeo": "카스피해 연안의 석유 부국, \"불의 나라\"로 불림 (수도: 바쿠)",
+    "clueFlag": "하늘색·빨강·초록 가로 3색기 정중앙에 흰 초승달과 8각 별",
+    "tip": "파랑·빨강·초록 가로 3색기 한가운데에 튀르키예처럼 흰 초승달과 8각 별이 떠 있으면 아제르바이잔!",
+    "similar": [
+      "uz",
+      "tr",
+      "am",
+      "ly"
+    ]
+  },
+  {
+    "code": "gb",
+    "name": "영국",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "런던",
+    "clueGeo": "잉글랜드·스코틀랜드·웨일스·북아일랜드의 연합 왕국 (수도: 런던)",
+    "clueFlag": "파란 바탕 위에 빨강·하양 십자가(+)와 대각선 X자 십자가가 겹친 유니언잭",
+    "tip": "빨간 십자가(+)와 비대칭 빨간 X자, 파란 바탕이 겹친 유니언잭! 호주·뉴질랜드 왼쪽 위에 들어간 바로 그 원조 깃발.",
+    "similar": [
+      "au",
+      "nz",
+      "is",
+      "no"
+    ]
+  },
+  {
+    "code": "fr",
+    "name": "프랑스",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "파리",
+    "clueGeo": "에펠탑과 루브르 박물관, 미식과 패션의 서유럽 대국 (수도: 파리)",
+    "clueFlag": "파랑·하양·빨강 세로 3색기",
+    "tip": "네덜란드(가로 파-흰-빨이 아닌 빨-흰-파)와 헷갈리지 말 것! 세로로 서 있고 깃대 쪽이 파랑이면 프랑스.",
+    "similar": [
+      "nl",
+      "it",
+      "be",
+      "lu"
+    ]
+  },
+  {
+    "code": "de",
+    "name": "독일",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "베를린",
+    "clueGeo": "자동차 산업과 옥토버페스트, 브란덴부르크 문으로 유명 (수도: 베를린)",
+    "clueFlag": "검정·빨강·노랑 가로 3색기",
+    "tip": "벨기에와 색 3개가 똑같지만 독일은 가로 줄무늬(검-빨-노)! \"검은 흙 위에 빨간 불꽃, 노란 맥주 거품\" 순서.",
+    "similar": [
+      "be",
+      "ug",
+      "es",
+      "at"
+    ]
+  },
+  {
+    "code": "it",
+    "name": "이탈리아",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "로마",
+    "clueGeo": "장화 모양의 지중해 반도 국가, 콜로세움과 피자·파스타의 본고장 (수도: 로마)",
+    "clueFlag": "초록·하양·빨강 세로 3색기",
+    "tip": "바질(초록)·모차렐라(하양)·토마토(빨강) 마르게리타 피자 색깔! 가운데 독수리 문장이 없으면 이탈리아, 있으면 멕시코.",
+    "similar": [
+      "mx",
+      "ie",
+      "hu",
+      "fr"
+    ]
+  },
+  {
+    "code": "es",
+    "name": "스페인",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "마드리드",
+    "clueGeo": "이베리아 반도 대부분을 차지하며 플라멩코와 사그라다 파밀리아로 유명 (수도: 마드리드)",
+    "clueFlag": "위아래 빨강, 가운데 2배 넓은 노랑 가로 3줄, 왼쪽에 왕관과 기둥 문장",
+    "tip": "가운데 노란 띠가 유독 넓고 왼쪽에 왕관 문장이 얹혀 있어요. 빨-노-빨 가로 배열에 문장이 있으면 스페인!",
+    "similar": [
+      "pt",
+      "ad",
+      "md",
+      "de"
+    ]
+  },
+  {
+    "code": "pt",
+    "name": "포르투갈",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "리스본",
+    "clueGeo": "유럽 대륙 최서단, 대항해시대의 주역이자 에그타르트 원조국 (수도: 리스본)",
+    "clueFlag": "왼쪽 2/5 초록, 오른쪽 3/5 빨강 세로 분할 경계선에 노란 천구의와 방패 문장",
+    "tip": "초록과 빨강이 2:3 비대칭으로 나뉘고 그 경계선 위에 황금 지구본(혼천의) 방패가 딱 올라가 있으면 포르투갈!",
+    "similar": [
+      "es",
+      "it",
+      "by",
+      "mg"
+    ]
+  },
+  {
+    "code": "nl",
+    "name": "네덜란드",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "암스테르담",
+    "clueGeo": "풍차와 튤립, 운하와 간척지로 유명한 북해 연안국 (수도: 암스테르담)",
+    "clueFlag": "빨강·하양·짙은 파랑 가로 3색기",
+    "tip": "룩셈부르크와 똑같은 빨-흰-파 가로 3색기지만, 아래쪽 파란색이 진한 남색이면 네덜란드! (하늘색이면 룩셈부르크)",
+    "similar": [
+      "lu",
+      "fr",
+      "ru",
+      "py"
+    ]
+  },
+  {
+    "code": "be",
+    "name": "벨기에",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "브뤼셀",
+    "clueGeo": "유럽연합(EU) 본부가 있으며 와플과 초콜릿으로 유명 (수도: 브뤼셀)",
+    "clueFlag": "검정·노랑·빨강 세로 3색기",
+    "tip": "독일(가로 검-빨-노)을 90도 세우고 노랑을 가운데로 옮기면 벨기에! 세로 줄무늬 검-노-빨 순서.",
+    "similar": [
+      "de",
+      "ro",
+      "td",
+      "fr"
+    ]
+  },
+  {
+    "code": "ch",
+    "name": "스위스",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "베른",
+    "clueGeo": "알프스산맥의 영세중립국, 정밀 시계와 초콜릿·금융으로 유명 (수도: 베른)",
+    "clueFlag": "빨간 정사각형 바탕 정중앙에 굵은 흰색 십자가",
+    "tip": "바티칸과 함께 전 세계에 딱 둘뿐인 정사각형 국기! 빨간 네모 안의 굵은 흰 십자가(+)는 구급상자처럼 바로 떠오릅니다.",
+    "similar": [
+      "dk",
+      "to",
+      "ge",
+      "at"
+    ]
+  },
+  {
+    "code": "at",
+    "name": "오스트리아",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "빈",
+    "clueGeo": "모차르트와 베토벤이 활동한 클래식 음악의 본고장 (수도: 빈)",
+    "clueFlag": "빨강·하양·빨강 가로 3색기",
+    "tip": "라트비아와 닮았지만 오스트리아는 맑은 빨강에 세 줄 두께가 똑같아요(1:1:1). 세로로 돌리면 페루!",
+    "similar": [
+      "lv",
+      "pe",
+      "lb",
+      "pl"
+    ]
+  },
+  {
+    "code": "se",
+    "name": "스웨덴",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "스톡홀름",
+    "clueGeo": "노벨상의 나라, 북유럽 최대 면적과 이케아(IKEA)로 유명 (수도: 스톡홀름)",
+    "clueFlag": "파란 바탕에 왼쪽으로 치우친 노란 북유럽 십자가",
+    "tip": "이케아(IKEA) 로고 색깔 그대로! 파란 바탕 + 노란 십자가는 북유럽의 스웨덴.",
+    "similar": [
+      "fi",
+      "dk",
+      "no",
+      "is"
+    ]
+  },
+  {
+    "code": "no",
+    "name": "노르웨이",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "오슬로",
+    "clueGeo": "피오르 해안과 오로라, 연어 수출로 유명한 스칸디나비아 서부국 (수도: 오슬로)",
+    "clueFlag": "빨간 바탕에 흰 테두리가 둘러진 남색 북유럽 십자가",
+    "tip": "아이슬란드와 색 반전 쌍둥이! 빨간 바탕에 파란 십자가면 노르웨이(북쪽의 불), 파란 바탕에 빨간 십자가면 아이슬란드(얼음).",
+    "similar": [
+      "is",
+      "dk",
+      "se",
+      "fi"
+    ]
+  },
+  {
+    "code": "dk",
+    "name": "덴마크",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "코펜하겐",
+    "clueGeo": "안데르센 동화와 레고(LEGO)의 나라, 현존 세계 최고(最古) 국기 보유 (수도: 코펜하겐)",
+    "clueFlag": "빨간 바탕에 왼쪽으로 치우친 흰 북유럽 십자가",
+    "tip": "북유럽 십자가 국기의 원조! 테두리 장식 없이 빨간 바탕에 흰 십자가 하나만 깔끔하게 길게 뻗어 있으면 덴마크.",
+    "similar": [
+      "no",
+      "ch",
+      "se",
+      "fi"
+    ]
+  },
+  {
+    "code": "fi",
+    "name": "핀란드",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "헬싱키",
+    "clueGeo": "산타클로스 마을과 사우나, 수많은 호수의 북유럽 국가 (수도: 헬싱키)",
+    "clueFlag": "흰 바탕에 왼쪽으로 치우친 파란 북유럽 십자가",
+    "tip": "북유럽 5개국 중 유일하게 흰 바탕! 새하얀 눈밭 위에 파란 호수 십자가가 그려진 핀란드.",
+    "similar": [
+      "se",
+      "is",
+      "gr",
+      "no"
+    ]
+  },
+  {
+    "code": "is",
+    "name": "아이슬란드",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "레이캬비크",
+    "clueGeo": "빙하와 화산·간헐천이 공존하는 북대서양 최북단 섬나라 (수도: 레이캬비크)",
+    "clueFlag": "파란 바탕에 흰 테두리가 둘러진 빨간 북유럽 십자가",
+    "tip": "노르웨이의 색 반전 버전! 이름에 \"아이스(Ice)\"가 있으니 차가운 파란 바탕에 화산(빨간 십자)이 얹힌 쪽이 아이슬란드.",
+    "similar": [
+      "no",
+      "fi",
+      "gb",
+      "se"
+    ]
+  },
+  {
+    "code": "ie",
+    "name": "아일랜드",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "더블린",
+    "clueGeo": "영국 서쪽의 에메랄드 섬나라, 기네스 맥주와 세잎클로버 (수도: 더블린)",
+    "clueFlag": "초록·하양·주황 세로 3색기",
+    "tip": "코트디부아르(주-흰-초)와 좌우 대칭! 초록(에메랄드 섬)이 깃대 왼쪽에 먼저 나오면 서유럽 아일랜드.",
+    "similar": [
+      "ci",
+      "it",
+      "in",
+      "mx"
+    ]
+  },
+  {
+    "code": "gr",
+    "name": "그리스",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "아테네",
+    "clueGeo": "고대 올림픽과 민주주의의 발상지, 산토리니 섬으로 유명 (수도: 아테네)",
+    "clueFlag": "파랑·하양 9개 가로 줄무늬, 왼쪽 위 파란 정사각형 안에 흰 십자가",
+    "tip": "산토리니의 파랑·하양 색감 그대로! 우루과이(태양) 자리에 흰 십자가(+)가 들어가 있으면 그리스.",
+    "similar": [
+      "uy",
+      "fi",
+      "il",
+      "us"
+    ]
+  },
+  {
+    "code": "pl",
+    "name": "폴란드",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "바르샤바",
+    "clueGeo": "쇼팽과 퀴리 부인의 고향, 발트해에 접한 중유럽 대국 (수도: 바르샤바)",
+    "clueFlag": "위쪽 하양·아래쪽 빨강 가로 2색기",
+    "tip": "인도네시아·모나코(빨강이 위)와 위아래 반대! 폴란드는 북쪽(위)이라 눈(하양)이 위에 쌓여 있다고 외우면 절대 안 헷갈려요.",
+    "similar": [
+      "id",
+      "mc",
+      "sg",
+      "cz"
+    ]
+  },
+  {
+    "code": "cz",
+    "name": "체코",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "프라하",
+    "clueGeo": "천문시계와 카를교가 있는 동화 같은 중유럽 내륙국 (수도: 프라하)",
+    "clueFlag": "위쪽 하양·아래쪽 빨강 가로 2등분, 왼쪽에 파란 정삼각형이 파고든 모양",
+    "tip": "폴란드 국기(흰-빨) 왼쪽에 파란 삼각형 하나를 쐐기처럼 꽂아 넣으면 체코! 필리핀과 달리 태양이 없어요.",
+    "similar": [
+      "ph",
+      "pl",
+      "cl",
+      "cu"
+    ]
+  },
+  {
+    "code": "hu",
+    "name": "헝가리",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "부다페스트",
+    "clueGeo": "도나우강 야경과 온천, 굴라시 요리로 유명한 중유럽 내륙국 (수도: 부다페스트)",
+    "clueFlag": "빨강·하양·초록 가로 3색기",
+    "tip": "이탈리아(세로 초-흰-빨)를 옆으로 눕히고 빨강을 위로 올리면 헝가리! 불가리아(흰-초-빨)와 색 순서 주의.",
+    "similar": [
+      "bg",
+      "it",
+      "ir",
+      "tj"
+    ]
+  },
+  {
+    "code": "ro",
+    "name": "루마니아",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "부쿠레슈티",
+    "clueGeo": "트란실바니아 지방과 드라큘라 전설로 유명한 동유럽 국가 (수도: 부쿠레슈티)",
+    "clueFlag": "파랑·노랑·빨강 세로 3색기",
+    "tip": "차드와 거의 쌍둥이! 루마니아의 파란색이 차드의 짙은 남색보다 한 톤 더 밝고 선명해요. 문장이 들어가면 몰도바·안도라.",
+    "similar": [
+      "td",
+      "md",
+      "ad",
+      "be"
+    ]
+  },
+  {
+    "code": "bg",
+    "name": "불가리아",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "소피아",
+    "clueGeo": "발칸반도 동부, 장미 오일과 요구르트로 잘 알려진 흑해 연안국 (수도: 소피아)",
+    "clueFlag": "하양·초록·빨강 가로 3색기",
+    "tip": "헝가리(빨-흰-초)와 색은 같지만 불가리아는 \"하얀 요구르트(하양)\"가 맨 위에 올라와 있어요(흰-초-빨)!",
+    "similar": [
+      "hu",
+      "ru",
+      "it",
+      "ir"
+    ]
+  },
+  {
+    "code": "ua",
+    "name": "우크라이나",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "키이우",
+    "clueGeo": "유럽의 곡창지대라 불리는 드넓은 흑토 평원의 동유럽 대국 (수도: 키이우)",
+    "clueFlag": "위쪽 파랑·아래쪽 노랑 가로 2색기",
+    "tip": "파란 하늘 아래 드넓은 노란 밀밭(해바라기 밭) 풍경 그대로! 단순해서 한 번 보면 절대 안 잊혀요.",
+    "similar": [
+      "se",
+      "pw",
+      "kz",
+      "ba"
+    ]
+  },
+  {
+    "code": "ru",
+    "name": "러시아",
+    "region": "유럽",
+    "tier": 1,
+    "capital": "모스크바",
+    "clueGeo": "세계에서 영토가 가장 넓은 나라, 시베리아 횡단열차와 붉은 광장 (수도: 모스크바)",
+    "clueFlag": "하양·파랑·빨강 가로 3색기",
+    "tip": "슬라브 3색기의 원조(흰-파-빨)! 네덜란드(빨-흰-파)와 달리 맨 위가 하얀 눈밭이고, 문장이 없으면 러시아.",
+    "similar": [
+      "nl",
+      "sk",
+      "si",
+      "rs"
+    ]
+  },
+  {
+    "code": "by",
+    "name": "벨라루스",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "민스크",
+    "clueGeo": "러시아·우크라이나·폴란드 사이에 위치한 동유럽 내륙국 (수도: 민스크)",
+    "clueFlag": "위쪽 2/3 빨강·아래쪽 1/3 초록, 왼쪽 세로 띠에 빨강·하양 전통 자수 무늬",
+    "tip": "왼쪽 깃대 쪽에 크리스마스 스웨터 같은 빨강·하양 전통 자수 패턴 띠가 길게 세로로 붙어 있으면 무조건 벨라루스!",
+    "similar": [
+      "mg",
+      "tm",
+      "pt",
+      "bg"
+    ]
+  },
+  {
+    "code": "sk",
+    "name": "슬로바키아",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "브라티슬라바",
+    "clueGeo": "체코와 평화롭게 분리된 중유럽의 타트라산맥 내륙국 (수도: 브라티슬라바)",
+    "clueFlag": "하양·파랑·빨강 가로 3색기 왼쪽에 이중 십자가가 그려진 큰 빨간 방패",
+    "tip": "러시아 국기에 문장을 붙인 쌍둥이(슬로바키아 vs 슬로베니아)! 빨간 방패가 크고 안에 \"이중 십자가(‡)\"가 있으면 슬로바키아.",
+    "similar": [
+      "si",
+      "ru",
+      "rs",
+      "hr"
+    ]
+  },
+  {
+    "code": "hr",
+    "name": "크로아티아",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "자그레브",
+    "clueGeo": "아드리아해의 보석 두브로브니크와 플리트비체 국립공원으로 유명 (수도: 자그레브)",
+    "clueFlag": "빨강·하양·파랑 가로 3색기 정중앙에 빨강·하양 체크무늬 방패와 왕관",
+    "tip": "네덜란드 국기 가운데에 축구 유니폼으로 유명한 \"빨강·하양 체스판 방패\"가 붙어 있으면 바로 크로아티아!",
+    "similar": [
+      "nl",
+      "rs",
+      "py",
+      "si"
+    ]
+  },
+  {
+    "code": "si",
+    "name": "슬로베니아",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "류블랴나",
+    "clueGeo": "알프스 자락의 블레드 호수로 유명한 아드리아해 연안국 (수도: 류블랴나)",
+    "clueFlag": "하양·파랑·빨강 가로 3색기 왼쪽 위 경계에 봉우리 3개(산)와 별 3개가 든 작은 파란 방패",
+    "tip": "슬로바키아와 쌍둥이! 방패가 더 작고 파란색이며, 안에 뾰족한 알프스 산봉우리(트리글라우 산)가 그려져 있으면 슬로베니아.",
+    "similar": [
+      "sk",
+      "ru",
+      "rs",
+      "hr"
+    ]
+  },
+  {
+    "code": "rs",
+    "name": "세르비아",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "베오그라드",
+    "clueGeo": "발칸반도 중앙의 내륙국, 테니스 스타 조코비치의 고향 (수도: 베오그라드)",
+    "clueFlag": "빨강·파랑·하양 가로 3색기 왼쪽에 왕관 쓴 흰 쌍두독수리 문장",
+    "tip": "러시아(흰-파-빨)를 완전히 뒤집은 빨-파-흰 순서! 거기에 화려한 왕관+쌍두독수리 문장이 얹히면 세르비아.",
+    "similar": [
+      "ru",
+      "sk",
+      "si",
+      "hr"
+    ]
+  },
+  {
+    "code": "ba",
+    "name": "보스니아 헤르체고비나",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "사라예보",
+    "clueGeo": "제1차 세계대전의 도화선이 된 도시와 모스타르 다리가 있는 발칸 국가 (수도: 사라예보)",
+    "clueFlag": "파란 바탕에 노란 직각삼각형, 그 빗변을 따라 대각선으로 줄지어 선 흰 별들",
+    "tip": "파란 바탕에 노란 직각삼각형이 딱 붙고, 빗변에 흰 별들이 잘린 채 줄줄이 꿰어져 있으면 보스니아 헤르체고비나!",
+    "similar": [
+      "xk",
+      "ua",
+      "sb"
+    ]
+  },
+  {
+    "code": "me",
+    "name": "몬테네그로",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "포드고리차",
+    "clueGeo": "아드리아해 코토르 만의 절경으로 유명한 \"검은 산\"이라는 뜻의 나라 (수도: 포드고리차)",
+    "clueFlag": "금빛 액자 테두리가 둘러진 빨간 바탕 정중앙에 황금 쌍두독수리 문장",
+    "tip": "알바니아(검은 쌍두독수리)와 비교! 금색 테두리 액자 안에 \"황금색\" 쌍두독수리가 들어가면 몬테네그로.",
+    "similar": [
+      "al",
+      "rs",
+      "mk",
+      "kg"
+    ]
+  },
+  {
+    "code": "mk",
+    "name": "북마케도니아",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "스코페",
+    "clueGeo": "그리스 북쪽 발칸반도의 내륙국, 오흐리드 호수로 유명 (수도: 스코페)",
+    "clueFlag": "빨간 바탕 정중앙 노란 태양에서 사방팔방으로 8갈래 노란 빛줄기가 뻗은 모양",
+    "tip": "빨간 바탕 한가운데서 노란 햇살 8줄기가 끝까지 쫙 뻗어 나가는 강렬한 태양 국기 = 북마케도니아!",
+    "similar": [
+      "kg",
+      "jp",
+      "vn",
+      "me"
+    ]
+  },
+  {
+    "code": "al",
+    "name": "알바니아",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "티라나",
+    "clueGeo": "아드리아해 동쪽 발칸반도 국가, 스스로를 \"독수리의 땅\"이라 부름 (수도: 티라나)",
+    "clueFlag": "선명한 빨간 바탕 정중앙에 날개를 펼친 검은 쌍두독수리",
+    "tip": "몬테네그로(금색 테두리+황금 독수리)와 달리 테두리 없이 강렬한 빨강 + \"검은\" 쌍두독수리만 딱 있으면 알바니아!",
+    "similar": [
+      "me",
+      "rs",
+      "mk",
+      "tr"
+    ]
+  },
+  {
+    "code": "xk",
+    "name": "코소보",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "프리슈티나",
+    "clueGeo": "2008년 세르비아로부터 독립을 선언한 발칸반도의 젊은 나라 (수도: 프리슈티나)",
+    "clueFlag": "파란 바탕 가운데 금빛 자국 지도 실루엣, 그 위로 아치형 흰 별 6개",
+    "tip": "키프로스와 함께 국기에 자기 나라 지도를 넣은 딱 두 나라! 파란 바탕에 노란 지도 + 위쪽 흰 별 6개면 코소보.",
+    "similar": [
+      "cy",
+      "ba",
+      "ua",
+      "ve"
+    ]
+  },
+  {
+    "code": "md",
+    "name": "몰도바",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "키시너우",
+    "clueGeo": "루마니아와 우크라이나 사이의 내륙국, 거대한 지하 와인 저장고로 유명 (수도: 키시너우)",
+    "clueFlag": "파랑·노랑·빨강 세로 3색기 가운데 십자가를 문 독수리와 소 머리 문장",
+    "tip": "루마니아·안도라와 같은 파-노-빨 세로 3색기! 가운데에 날개 편 갈색 독수리 문장이 올라가 있으면 몰도바.",
+    "similar": [
+      "ro",
+      "ad",
+      "td",
+      "ec"
+    ]
+  },
+  {
+    "code": "ee",
+    "name": "에스토니아",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "탈린",
+    "clueGeo": "발트 3국 최북단, 디지털 전자정부와 스카이프 개발지로 유명 (수도: 탈린)",
+    "clueFlag": "파랑·검정·하양 가로 3색기",
+    "tip": "파란 하늘 아래 검은 숲, 그리고 맨 아래 하얀 눈밭! 차분하고 세련된 파-검-흰 색 조합은 에스토니아뿐.",
+    "similar": [
+      "bw",
+      "fi",
+      "lv",
+      "lt"
+    ]
+  },
+  {
+    "code": "lv",
+    "name": "라트비아",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "리가",
+    "clueGeo": "발트 3국 가운데 위치, 아르누보 건축으로 유명한 발트해 연안국 (수도: 리가)",
+    "clueFlag": "짙은 자주빛 적갈색·얇은 하양·짙은 자주빛 적갈색 (2:1:2 비율) 가로 줄무늬",
+    "tip": "오스트리아(1:1:1 밝은 빨강)와 헷갈리지 말 것! 와인처럼 어두운 자주색에 가운데 흰 줄이 얇으면 라트비아.",
+    "similar": [
+      "at",
+      "pe",
+      "qa",
+      "ee"
+    ]
+  },
+  {
+    "code": "lt",
+    "name": "리투아니아",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "빌뉴스",
+    "clueGeo": "발트 3국 최남단, 농구 열기가 뜨겁고 중세 성곽이 아름다운 나라 (수도: 빌뉴스)",
+    "clueFlag": "노랑·초록·빨강 가로 3색기",
+    "tip": "아프리카 국가로 착각하기 쉬운 색 조합(노-초-빨)! 미얀마와 색 순서가 완전히 같지만 가운데 흰 별이 없으면 유럽 리투아니아.",
+    "similar": [
+      "mm",
+      "bo",
+      "gh",
+      "ee"
+    ]
+  },
+  {
+    "code": "lu",
+    "name": "룩셈부르크",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "룩셈부르크",
+    "clueGeo": "유럽 유일의 대공국, 1인당 GDP 세계 최상위권의 베네룩스 금융 강국",
+    "clueFlag": "빨강·하양·밝은 하늘색 가로 3색기",
+    "tip": "네덜란드와 쌍둥이! 아래쪽 파란 줄이 물 빠진 듯 환한 하늘색이고 국기가 옆으로 더 길쭉하면 룩셈부르크.",
+    "similar": [
+      "nl",
+      "fr",
+      "ru",
+      "py"
+    ]
+  },
+  {
+    "code": "mt",
+    "name": "몰타",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "발레타",
+    "clueGeo": "이탈리아 시칠리아 남쪽 지중해의 요새 섬나라, 어학연수 명소 (수도: 발레타)",
+    "clueFlag": "왼쪽 하양·오른쪽 빨강 세로 2등분, 왼쪽 위 구석에 은색 조지 십자 훈장",
+    "tip": "흰·빨 세로 반반 나누고 왼쪽 위에 영국에서 받은 작은 십자 훈장을 달아 놓은 국기 = 몰타!",
+    "similar": [
+      "pl",
+      "mc",
+      "id",
+      "va"
+    ]
+  },
+  {
+    "code": "mc",
+    "name": "모나코",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "모나코",
+    "clueGeo": "프랑스 남부 지중해 코트다쥐르의 초소형 공국, F1 그랑프리와 몬테카를로 카지노로 유명",
+    "clueFlag": "위쪽 빨강·아래쪽 하양 가로 2색기 (비율이 4:5로 정사각형에 가까움)",
+    "tip": "인도네시아와 색 배열이 똑같은 빨-흰 2색기! 인도네시아(2:3)보다 가로가 짧아 뭉툭한 직사각형(4:5)이면 모나코.",
+    "similar": [
+      "id",
+      "pl",
+      "sg",
+      "mt"
+    ]
+  },
+  {
+    "code": "ad",
+    "name": "안도라",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "안도라라베야",
+    "clueGeo": "프랑스와 스페인 사이 피레네산맥에 자리한 면세·스키 초소형 공국",
+    "clueFlag": "파랑·노랑·빨강 세로 3색기 정중앙에 4분할 방패 문장",
+    "tip": "루마니아(무문장)·몰도바(독수리)와 파-노-빨 삼형제! 독수리 없이 둥글둥글한 4칸 방패 문장만 있으면 안도라.",
+    "similar": [
+      "md",
+      "ro",
+      "td",
+      "es"
+    ]
+  },
+  {
+    "code": "li",
+    "name": "리히텐슈타인",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "파두츠",
+    "clueGeo": "스위스와 오스트리아 사이에 끼인 알프스 초소형 공국 (수도: 파두츠)",
+    "clueFlag": "위쪽 파랑·아래쪽 빨강 가로 2색기, 왼쪽 위 구석에 황금 왕관",
+    "tip": "아이티와 색이 완전히 똑같아 1936년 올림픽 때 알게 되어 왕관을 추가! 왼쪽 위에 금빛 왕관이 있으면 리히텐슈타인.",
+    "similar": [
+      "ht",
+      "sm",
+      "ad",
+      "mc"
+    ]
+  },
+  {
+    "code": "sm",
+    "name": "산마리노",
+    "region": "유럽",
+    "tier": 3,
+    "capital": "산마리노",
+    "clueGeo": "이탈리아 영토에 완전히 둘러싸인 티타노산 정상의 세계 최고(最古) 공화국",
+    "clueFlag": "위쪽 하양·아래쪽 하늘색 가로 2색기, 정중앙에 세 개의 탑과 왕관 문장",
+    "tip": "바이에른 느낌의 하양·하늘색 2색기 가운데에 \"3개의 성탑\" 문장이 딱 자리 잡고 있으면 산마리노.",
+    "similar": [
+      "va",
+      "li",
+      "ar",
+      "gt"
+    ]
+  },
+  {
+    "code": "va",
+    "name": "바티칸",
+    "region": "유럽",
+    "tier": 2,
+    "capital": "바티칸 시국",
+    "clueGeo": "로마 시내에 위치한 세계 최소 면적·인구의 가톨릭 교황청 국가, 성 베드로 대성당 보유",
+    "clueFlag": "왼쪽 노랑·오른쪽 하양 세로 2등분 정사각형, 오른쪽에 교황관과 교차된 열쇠 문장",
+    "tip": "스위스와 단 둘뿐인 정사각형 국기! 노랑·하양 반반 바탕에 성 베드로의 금·은 열쇠 2개가 X자로 겹쳐 있으면 바티칸.",
+    "similar": [
+      "ch",
+      "sm",
+      "mt",
+      "mc"
+    ]
+  },
+  {
+    "code": "eg",
+    "name": "이집트",
+    "region": "아프리카",
+    "tier": 1,
+    "capital": "카이로",
+    "clueGeo": "나일강 하류, 피라미드와 스핑크스·수에즈 운하의 고대 문명국 (수도: 카이로)",
+    "clueFlag": "빨강·하양·검정 가로 3색기 정중앙에 황금 살라딘 독수리",
+    "tip": "빨-흰-검 아랍 3색기 중 가운데 흰 줄에 \"황금 독수리\"가 당당히 서 있으면 이집트! (이라크는 글씨, 예멘은 무문장)",
+    "similar": [
+      "iq",
+      "sy",
+      "ye",
+      "sd"
+    ]
+  },
+  {
+    "code": "za",
+    "name": "남아프리카 공화국",
+    "region": "아프리카",
+    "tier": 1,
+    "capital": "프리토리아",
+    "clueGeo": "아프리카 최남단 희망봉, 넬슨 만델라와 3개 수도 체제로 유명 (수도: 프리토리아)",
+    "clueFlag": "빨강·파랑 바탕을 흰·노랑 테두리의 초록 옆Y자 띠가 가르고 왼쪽에 검은 삼각형",
+    "tip": "6가지 색(무지개 국가)이 어우러진 옆으로 누운 초록 Y자 띠! 바누아투보다 훨씬 다채롭고 파란색이 아래에 있으면 남아공.",
+    "similar": [
+      "vu",
+      "jm",
+      "gy",
+      "sc"
+    ]
+  },
+  {
+    "code": "ma",
+    "name": "모로코",
+    "region": "아프리카",
+    "tier": 1,
+    "capital": "라바트",
+    "clueGeo": "북아프리카 최서단, 사하라 사막과 마라케시·카사블랑카로 유명 (수도: 라바트)",
+    "clueFlag": "짙은 빨간 바탕 정중앙에 검은 테두리의 초록 오망성(별)",
+    "tip": "베트남(노란 별)과 구도는 같지만, 모로코는 속이 빈 \"초록색 선으로 그린 5각 별(솔로몬의 인장)\"이 정중앙에 있어요!",
+    "similar": [
+      "vn",
+      "tn",
+      "tr",
+      "al"
+    ]
+  },
+  {
+    "code": "ke",
+    "name": "케냐",
+    "region": "아프리카",
+    "tier": 1,
+    "capital": "나이로비",
+    "clueGeo": "마사이마라 사파리 대이동과 세계 최강 마라톤 선수들의 나라 (수도: 나이로비)",
+    "clueFlag": "검정·빨강·초록 가로 3줄 사이 흰 실선, 정중앙에 마사이족 방패와 교차된 창 2개",
+    "tip": "가운데에 럭비공처럼 둥근 \"마사이족 방패와 X자 창 2자루\"가 딱 박혀 있으면 동아프리카 케냐!",
+    "similar": [
+      "ss",
+      "sz",
+      "mw",
+      "ug"
+    ]
+  },
+  {
+    "code": "ng",
+    "name": "나이지리아",
+    "region": "아프리카",
+    "tier": 1,
+    "capital": "아부자",
+    "clueGeo": "아프리카 최대 인구와 경제 규모를 자랑하는 서아프리카 대국 (수도: 아부자)",
+    "clueFlag": "초록·하양·초록 세로 3색기",
+    "tip": "페루(빨-흰-빨)의 빨간색을 초록으로 바꾼 초-흰-초 세로 3색기! 문양 하나 없이 초록·하양만 깔끔하면 나이지리아.",
+    "similar": [
+      "pe",
+      "ci",
+      "ie",
+      "sl"
+    ]
+  },
+  {
+    "code": "gh",
+    "name": "가나",
+    "region": "아프리카",
+    "tier": 2,
+    "capital": "아크라",
+    "clueGeo": "서아프리카 기니만 연안, 초콜릿 원료 카카오와 아프리카 최초 독립국 (수도: 아크라)",
+    "clueFlag": "빨강·노랑·초록 가로 3색기 정중앙에 검은 별 1개",
+    "tip": "볼리비아(무문장) 국기 가운데에 \"검은 별(아프리카의 검은 별)\"을 딱 찍어 놓으면 서아프리카 가나!",
+    "similar": [
+      "bo",
+      "cm",
+      "sn",
+      "et"
+    ]
+  },
+  {
+    "code": "et",
+    "name": "에티오피아",
+    "region": "아프리카",
+    "tier": 2,
+    "capital": "아디스아바바",
+    "clueGeo": "아프리카 유일의 비식민지 역사와 원두커피의 원산지, 아프리카연합 본부 (수도: 아디스아바바)",
+    "clueFlag": "초록·노랑·빨강 가로 3색기 정중앙에 파란 원과 노란 오망성 빛줄기",
+    "tip": "범아프리카 3색(초-노-빨)의 원조! 가나(빨강 위)와 위아래가 반대(초록 위)이고 가운데 파란 원 안에 노란 별이 빛나면 에티오피아.",
+    "similar": [
+      "gh",
+      "bo",
+      "cm",
+      "sn"
+    ]
+  },
+  {
+    "code": "dz",
+    "name": "알제리",
+    "region": "아프리카",
+    "tier": 2,
+    "capital": "알제",
+    "clueGeo": "아프리카 대륙에서 면적이 가장 넓은 나라, 국토 대부분이 사하라 사막 (수도: 알제)",
+    "clueFlag": "왼쪽 초록·오른쪽 하양 세로 반반 분할, 정중앙에 빨간 초승달과 별",
+    "tip": "초록·하양 세로 반반 바탕 한가운데에 \"빨간 초승달과 별\"이 경계선을 걸치고 있으면 알제리! (파키스탄은 흰색이 1/4 + 흰 초승달)",
+    "similar": [
+      "pk",
+      "tn",
+      "tr",
+      "mr"
+    ]
+  },
+  {
+    "code": "tn",
+    "name": "튀니지",
+    "region": "아프리카",
+    "tier": 2,
+    "capital": "튀니스",
+    "clueGeo": "고대 카르타고 유적과 지중해 휴양지가 있는 아프리카 최북단 국가 (수도: 튀니스)",
+    "clueFlag": "빨간 바탕 정중앙 흰 원 안에 빨간 초승달과 별",
+    "tip": "튀르키예와 헷갈리기 1순위! 정중앙 \"하얀 동그라미\" 안에 빨간 초승달·별이 쏙 들어가 있으면 튀니지.",
+    "similar": [
+      "tr",
+      "ma",
+      "dz",
+      "sg"
+    ]
+  },
+  {
+    "code": "ly",
+    "name": "리비아",
+    "region": "아프리카",
+    "tier": 2,
+    "capital": "트리폴리",
+    "clueGeo": "지중해와 사하라 사막에 걸쳐 있으며 아프리카 최대 원유 매장량 보유 (수도: 트리폴리)",
+    "clueFlag": "빨강·넓은 검정·초록 가로 3줄, 가운데 검은 띠 정중앙에 흰 초승달과 별",
+    "tip": "가운데 굵은 검은 밤하늘에 흰 초승달과 별이 뜬 모양! 위는 빨강, 아래는 초록이면 북아프리카 리비아.",
+    "similar": [
+      "az",
+      "mw",
+      "af",
+      "ke"
+    ]
+  },
+  {
+    "code": "sd",
+    "name": "수단",
+    "region": "아프리카",
+    "tier": 2,
+    "capital": "하르툼",
+    "clueGeo": "백나일강과 청나일강이 합류하는 북동아프리카의 광활한 국가 (수도: 하르툼)",
+    "clueFlag": "빨강·하양·검정 가로 3줄 왼쪽에 초록 삼각형",
+    "tip": "팔레스타인(검-흰-초 + 빨간 삼각형)과 색 배치가 달라요! 수단은 위가 빨강이고 왼쪽 삼각형이 \"초록색\"!",
+    "similar": [
+      "ps",
+      "jo",
+      "ss",
+      "kw"
+    ]
+  },
+  {
+    "code": "ss",
+    "name": "남수단",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "주바",
+    "clueGeo": "2011년 독립한 세계에서 가장 젊은 유엔 회원국 (수도: 주바)",
+    "clueFlag": "검정·빨강·초록 가로 3줄 사이 흰 선, 왼쪽 파란 삼각형 안에 기울어진 노란 별",
+    "tip": "케냐의 검-빨-초 줄무늬에 방패 대신 왼쪽에 \"파란 삼각형 + 노란 별\"을 붙이면 바로 이웃나라 남수단!",
+    "similar": [
+      "ke",
+      "sd",
+      "mz",
+      "zw"
+    ]
+  },
+  {
+    "code": "tz",
+    "name": "탄자니아",
+    "region": "아프리카",
+    "tier": 2,
+    "capital": "도도마",
+    "clueGeo": "아프리카 최고봉 킬리만자로와 세렝게티 초원, 잔지바르 섬 보유 (수도: 도도마)",
+    "clueFlag": "노란 테두리의 검은 대각선(/)이 초록(왼쪽 위)과 하늘색(오른쪽 아래)을 가름",
+    "tip": "왼쪽 아래에서 오른쪽 위로 뻗는 노랑-검정 대각선(/)! 위는 초록(땅), 아래는 하늘색(바다)이고 별이 없으면 탄자니아.",
+    "similar": [
+      "na",
+      "cd",
+      "kn",
+      "cg"
+    ]
+  },
+  {
+    "code": "ug",
+    "name": "우간다",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "캄팔라",
+    "clueGeo": "빅토리아 호수 북안과 마운틴고릴라 서식지로 \"아프리카의 진주\"라 불림 (수도: 캄팔라)",
+    "clueFlag": "검정·노랑·빨강 6줄 가로 줄무늬 정중앙 흰 원 안에 왕관두루미 새",
+    "tip": "독일 국기(검-노-빨 순서 다름) 줄무늬를 두 번 반복한 6줄 한가운데에 하얀 원 + 왕관 쓴 두루미 새가 서 있으면 우간다!",
+    "similar": [
+      "de",
+      "zw",
+      "ke",
+      "be"
+    ]
+  },
+  {
+    "code": "sn",
+    "name": "세네갈",
+    "region": "아프리카",
+    "tier": 2,
+    "capital": "다카르",
+    "clueGeo": "아프리카 대륙 최서단, 다카르 랠리의 종착지이자 축구 강국 (수도: 다카르)",
+    "clueFlag": "초록·노랑·빨강 세로 3색기 정중앙에 초록 별 1개",
+    "tip": "말리(무문장)·카메룬(노란 별)·기니(빨-노-초)와 4총사! 초-노-빨 순서에 가운데가 \"초록 별\"이면 세네갈(S=Star).",
+    "similar": [
+      "ml",
+      "cm",
+      "gn",
+      "gh"
+    ]
+  },
+  {
+    "code": "ci",
+    "name": "코트디부아르",
+    "region": "아프리카",
+    "tier": 2,
+    "capital": "야무수크로",
+    "clueGeo": "서아프리카, 세계 최대 카카오 생산국이자 \"상아 해안\"이라는 뜻 (수도: 야무수크로)",
+    "clueFlag": "주황·하양·초록 세로 3색기",
+    "tip": "아일랜드(초-흰-주)의 거울 버전! 주황이 깃대(왼쪽)에 먼저 오면 아프리카 코트디부아르.",
+    "similar": [
+      "ie",
+      "in",
+      "ne",
+      "ng"
+    ]
+  },
+  {
+    "code": "cm",
+    "name": "카메룬",
+    "region": "아프리카",
+    "tier": 2,
+    "capital": "야운데",
+    "clueGeo": "중앙아프리카의 축구 강국, \"불굴의 사자\" 별명과 다양한 기후 공존 (수도: 야운데)",
+    "clueFlag": "초록·빨강·노랑 세로 3색기 정중앙 빨간 줄에 노란 별 1개",
+    "tip": "세네갈(초-노-빨 + 초록 별)과 색 순서가 달라요! 가운데가 \"빨간 줄\"이고 그 위에 \"노란 별\"이 찍혀 있으면 카메룬.",
+    "similar": [
+      "sn",
+      "ml",
+      "gn",
+      "gh"
+    ]
+  },
+  {
+    "code": "ao",
+    "name": "앙골라",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "루안다",
+    "clueGeo": "남서아프리카의 석유·다이아몬드 자원 부국, 포르투갈어 사용 (수도: 루안다)",
+    "clueFlag": "위쪽 빨강·아래쪽 검정 가로 2등분 정중앙에 노란 톱니바퀴·마체테 칼·별",
+    "tip": "위 빨강·아래 검정 2색기 한가운데에 노란 \"반쪽 톱니바퀴 + 정글도(칼)\"가 교차해 있으면 100% 앙골라!",
+    "similar": [
+      "pg",
+      "mz",
+      "zw",
+      "tl"
+    ]
+  },
+  {
+    "code": "mz",
+    "name": "모잠비크",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "마푸투",
+    "clueGeo": "인도양에 접한 동남아프리카의 포르투갈어권 국가 (수도: 마푸투)",
+    "clueFlag": "초록·검정·노랑 가로줄 사이 흰 선, 왼쪽 빨간 삼각형 안에 노란 별·펼친 책·괭이·소총",
+    "tip": "전 세계에서 유일하게 국기에 \"AK-47 소총\"이 그려진 나라! 왼쪽 빨간 삼각형에 별+책+소총이 보이면 모잠비크.",
+    "similar": [
+      "zw",
+      "ss",
+      "tl",
+      "ao"
+    ]
+  },
+  {
+    "code": "mg",
+    "name": "마다가스카르",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "안타나나리보",
+    "clueGeo": "바오바브 나무와 알락꼬리여우원숭이가 서식하는 세계 4위 큰 섬나라 (수도: 안타나나리보)",
+    "clueFlag": "왼쪽 하양 세로 띠, 오른쪽 위 빨강·아래 초록 가로 2등분",
+    "tip": "베냉(초-노-빨)과 똑같은 ㄱ자 분할이지만 색이 \"하양(왼쪽) + 빨강(위) + 초록(아래)\"이면 섬나라 마다가스카르!",
+    "similar": [
+      "bj",
+      "by",
+      "om",
+      "pt"
+    ]
+  },
+  {
+    "code": "zw",
+    "name": "짐바브웨",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "하라레",
+    "clueGeo": "세계 3대 폭포 빅토리아 폭포와 고대 석조 유적지가 있는 남부아프리카 내륙국 (수도: 하라레)",
+    "clueFlag": "초록·노랑·빨강·검정·빨강·노랑·초록 7단 대칭 가로줄, 왼쪽 흰 삼각형 안에 빨간 별과 황금 새",
+    "tip": "검은 줄을 중심으로 빨-노-초가 위아래 대칭으로 7줄 펼쳐지고, 왼쪽 흰 삼각형에 빨간 별 + 노란 돌새(짐바브웨 새)가 있어요.",
+    "similar": [
+      "mz",
+      "ug",
+      "ss",
+      "cf"
+    ]
+  },
+  {
+    "code": "cd",
+    "name": "콩고 민주 공화국",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "킨샤사",
+    "clueGeo": "아프리카에서 두 번째로 넓고 코발트·구리 등 광물이 풍부한 중앙아프리카 대국 (수도: 킨샤사)",
+    "clueFlag": "하늘색 바탕을 가로지르는 노란 테두리 빨간 대각선(/), 왼쪽 위 큰 노란 별 1개",
+    "tip": "콩고 공화국과 헷갈리지 말 것! 하늘색 바탕 + 빨간 사선 + 왼쪽 위 \"노란 별\"이 있으면 더 큰 나라인 콩고 민주 공화국(DR콩고).",
+    "similar": [
+      "cg",
+      "tz",
+      "na",
+      "sb"
+    ]
+  },
+  {
+    "code": "cg",
+    "name": "콩고 공화국",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "브라자빌",
+    "clueGeo": "콩고강 서쪽 강변에 수도를 두고 이웃 대국과 강을 사이에 두고 마주한 나라 (수도: 브라자빌)",
+    "clueFlag": "노란 대각선 띠(/)가 초록(왼쪽 위)과 빨강(오른쪽 아래)을 깔끔하게 가름",
+    "tip": "아프리카의 초-노-빨 3색을 그대로 \"대각선\"으로 기울여 놓으면 콩고 공화국! 별이나 무늬 없이 심플해요.",
+    "similar": [
+      "cd",
+      "tz",
+      "kn",
+      "tt"
+    ]
+  },
+  {
+    "code": "rw",
+    "name": "르완다",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "키갈리",
+    "clueGeo": "아프리카의 싱가포르를 꿈꾸는 \"천 개의 언덕의 땅\" (수도: 키갈리)",
+    "clueFlag": "위쪽 절반 하늘색(오른쪽 위 노란 태양), 아래쪽 노랑·초록 가로 2줄",
+    "tip": "콜롬비아처럼 위쪽 줄이 절반이나 넓지만 색이 하늘색-노랑-초록이고, \"오른쪽 위 구석\"에 노란 태양이 떠 있으면 르완다!",
+    "similar": [
+      "ga",
+      "vc",
+      "co",
+      "kz"
+    ]
+  },
+  {
+    "code": "bi",
+    "name": "부룬디",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "기테가",
+    "clueGeo": "탕가니카 호수 북동쪽의 동아프리카 소국, 르완다의 남쪽 이웃 (수도: 기테가)",
+    "clueFlag": "흰 X자 십자가가 위아래 빨강·양옆 초록을 가르고 중앙 흰 원 안에 빨간 별 3개",
+    "tip": "자메이카처럼 X자 분할이지만 빨강·초록 바탕에 정중앙 흰 원 + \"초록 테두리 빨간 별 3개\"가 삼각형으로 모여 있으면 부룬디!",
+    "similar": [
+      "jm",
+      "dm",
+      "sc",
+      "rw"
+    ]
+  },
+  {
+    "code": "so",
+    "name": "소말리아",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "모가디슈",
+    "clueGeo": "아프리카의 뿔 지역, 아프리카 대륙에서 해안선이 가장 긴 나라 (수도: 모가디슈)",
+    "clueFlag": "맑은 하늘색 바탕 정중앙에 커다란 흰 5각 별 1개",
+    "tip": "베트남(빨간 바탕 노란 별)을 파란색으로 바꾼 버전! 하늘색 바탕 한가운데에 흰 별 딱 하나 = 소말리아.",
+    "similar": [
+      "fm",
+      "vn",
+      "pw",
+      "dj"
+    ]
+  },
+  {
+    "code": "er",
+    "name": "에리트레아",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "아스마라",
+    "clueGeo": "홍해 연안에 길게 접한 북동아프리카 국가, 이탈리아풍 건축의 수도 보유 (수도: 아스마라)",
+    "clueFlag": "왼쪽에서 오른쪽 끝까지 길게 뻗은 빨간 삼각형(안에 노란 올리브 화환), 위 초록·아래 파랑",
+    "tip": "가이아나처럼 오른쪽 끝까지 뾰족하게 뻗은 빨간 삼각형! 안에 노란 월계수(올리브) 다발이 있고 위 초록·아래 파랑이면 에리트레아.",
+    "similar": [
+      "gy",
+      "dj",
+      "et",
+      "sd"
+    ]
+  },
+  {
+    "code": "dj",
+    "name": "지부티",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "지부티",
+    "clueGeo": "홍해와 아덴만을 잇는 전략적 요충지이자 아프리카 최저지대 해수 호수 아살 호 보유",
+    "clueFlag": "위쪽 하늘색·아래쪽 초록 2등분, 왼쪽 흰 삼각형 안에 빨간 별 1개",
+    "tip": "체코(흰-빨+파란 삼각형)와 모양은 같지만 색이 \"하늘색·초록 + 흰 삼각형 속 빨간 별\"이면 지부티!",
+    "similar": [
+      "cz",
+      "ph",
+      "er",
+      "so"
+    ]
+  },
+  {
+    "code": "mw",
+    "name": "말라위",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "릴롱궤",
+    "clueGeo": "국토의 5분의 1을 차지하는 거대한 호수와 \"아프리카의 따뜻한 심장\" 별명 (수도: 릴롱궤)",
+    "clueFlag": "검정·빨강·초록 가로 3색기, 맨 위 검은 줄에서 떠오르는 빨간 반원 태양",
+    "tip": "리비아(가운데 검정)와 달리 맨 위가 검정이고, 검은 밤하늘 지평선 위로 \"빨간 해\"가 절반 떠오르고 있으면 말라위!",
+    "similar": [
+      "ly",
+      "ke",
+      "ss",
+      "ag"
+    ]
+  },
+  {
+    "code": "zm",
+    "name": "잠비아",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "루사카",
+    "clueGeo": "짐바브웨와 빅토리아 폭포를 공유하는 남부아프리카 구리 생산 내륙국 (수도: 루사카)",
+    "clueFlag": "넓은 초록 바탕 오른쪽 아래에 빨강·검정·주황 세로 3줄 뭉치, 그 위에 날아가는 주황 독수리",
+    "tip": "국기 대부분이 텅 빈 초록색이고 오른쪽 구석에만 빨-검-주 줄무늬와 독수리가 몰려 있는 특이한 레이아웃 = 잠비아!",
+    "similar": [
+      "zw",
+      "mw",
+      "na",
+      "bd"
+    ]
+  },
+  {
+    "code": "bw",
+    "name": "보츠와나",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "가보로네",
+    "clueGeo": "칼라하리 사막과 오카방고 델타, 다이아몬드 수출로 번영한 남부아프리카국 (수도: 가보로네)",
+    "clueFlag": "하늘색 바탕 정중앙을 가로지르는 흰 테두리의 굵은 검은 가로 띠",
+    "tip": "에스토니아(파-검-흰 순서)와 헷갈리지 말 것! 보츠와나는 위아래 모두 하늘색이고 한가운데에 \"얼룩말 무늬 같은 흰-검-흰 띠\"가 지나가요.",
+    "similar": [
+      "ee",
+      "sl",
+      "ga",
+      "ar"
+    ]
+  },
+  {
+    "code": "na",
+    "name": "나미비아",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "빈트후크",
+    "clueGeo": "붉은 사막 나미브 사막이 대서양과 맞닿은 남서아프리카 국가 (수도: 빈트후크)",
+    "clueFlag": "흰 테두리 빨간 대각선(/)이 파랑(왼쪽 위, 노란 태양)과 초록(오른쪽 아래)을 나눔",
+    "tip": "탄자니아(검은 사선)와 비슷하지만 사선이 \"빨간색\"이고 왼쪽 위 파란 하늘에 \"12갈래 노란 태양\"이 떠 있으면 나미비아!",
+    "similar": [
+      "tz",
+      "cd",
+      "cg",
+      "sb"
+    ]
+  },
+  {
+    "code": "ls",
+    "name": "레소토",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "마세루",
+    "clueGeo": "남아프리카 공화국 영토에 완전히 둘러싸인 \"하늘의 왕국\" 고산국 (수도: 마세루)",
+    "clueFlag": "파랑·하양·초록 가로 3색기 정중앙에 검은 전통 밀짚모자(모코로틀로)",
+    "tip": "시에라리온(초-흰-파)을 위아래 뒤집고 가운데 흰 줄에 뾰족한 \"검은 전통 밀짚모자(삿갓 모양)\"를 올려놓으면 레소토!",
+    "similar": [
+      "sl",
+      "uz",
+      "ga",
+      "sz"
+    ]
+  },
+  {
+    "code": "sz",
+    "name": "에스와티니",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "음바바네",
+    "clueGeo": "옛 국명 스와질란드, 남아공과 모잠비크 사이의 소형 절대왕정국 (수도: 음바바네)",
+    "clueFlag": "파랑·노랑·넓은 빨강·노랑·파랑 가로줄 정중앙에 흑백 타원형 방패와 가로 창 2개",
+    "tip": "케냐는 세로 방패 + X자 창이지만, 에스와티니는 파랑·노랑·빨강 줄무늬 위에 \"흑백 무늬 가로 방패 + 수평 창\"이 놓여 있어요!",
+    "similar": [
+      "ke",
+      "ls",
+      "bw",
+      "th"
+    ]
+  },
+  {
+    "code": "ml",
+    "name": "말리",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "바마코",
+    "clueGeo": "고대 황금 제국과 사막의 도시 팀북투가 있는 서아프리카 내륙국 (수도: 바마코)",
+    "clueFlag": "초록·노랑·빨강 세로 3색기 (문양 없음)",
+    "tip": "기니(빨-노-초)와 좌우 반대, 세네갈(초록 별 있음)에서 별을 떼면 말리! 왼쪽이 초록(초-노-빨)이고 별이 없어요.",
+    "similar": [
+      "gn",
+      "sn",
+      "cm",
+      "bj"
+    ]
+  },
+  {
+    "code": "ne",
+    "name": "니제르",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "니아메",
+    "clueGeo": "사하라 사막 남부, 나이저강이 흐르는 서아프리카 내륙국 (수도: 니아메)",
+    "clueFlag": "주황·하양·초록 가로 3색기 정중앙에 주황색 둥근 원(태양)",
+    "tip": "인도 국기와 색 배열이 똑같지만, 가운데 파란 수레바퀴 대신 \"주황색 동그라미(점)\"가 찍혀 있으면 아프리카 니제르!",
+    "similar": [
+      "in",
+      "ci",
+      "ie",
+      "jp"
+    ]
+  },
+  {
+    "code": "td",
+    "name": "차드",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "은자메나",
+    "clueGeo": "아프리카 대륙 한가운데 \"아프리카의 죽은 심장\"이라 불리는 사막 내륙국 (수도: 은자메나)",
+    "clueFlag": "짙은 남색·노랑·빨강 세로 3색기",
+    "tip": "루마니아와 세상에서 가장 닮은 쌍둥이 국기! 왼쪽 파란색이 루마니아보다 훨씬 어두운 \"짙은 남색\"이면 아프리카 차드.",
+    "similar": [
+      "ro",
+      "md",
+      "ad",
+      "be"
+    ]
+  },
+  {
+    "code": "bf",
+    "name": "부르키나파소",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "와가두구",
+    "clueGeo": "\"정직한 사람들의 땅\"이라는 뜻을 가진 서아프리카 내륙국 (수도: 와가두구)",
+    "clueFlag": "위쪽 빨강·아래쪽 초록 가로 2등분 정중앙에 노란 별 1개",
+    "tip": "베트남(빨강 바탕 노란 별) 아래쪽 절반을 초록색으로 칠해 빨강·초록 반반으로 나누면 부르키나파소!",
+    "similar": [
+      "vn",
+      "cm",
+      "gw",
+      "tg"
+    ]
+  },
+  {
+    "code": "bj",
+    "name": "베냉",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "포르토노보",
+    "clueGeo": "서아프리카 기니만 연안, 부두교의 발상지로 알려진 나라 (수도: 포르토노보)",
+    "clueFlag": "왼쪽 초록 세로 띠, 오른쪽 위 노랑·아래 빨강 가로 2등분",
+    "tip": "마다가스카르(흰-빨-초)와 똑같은 도형 분할에 아프리카 3색(초-노-빨)을 칠한 국기! 왼쪽 초록 기둥에 노랑·빨강이 붙으면 베냉.",
+    "similar": [
+      "mg",
+      "gw",
+      "ml",
+      "gn"
+    ]
+  },
+  {
+    "code": "tg",
+    "name": "토고",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "로메",
+    "clueGeo": "가나와 베냉 사이에 남북으로 길쭉하게 자리한 서아프리카 소국 (수도: 로메)",
+    "clueFlag": "초록·노랑 5개 가로 줄무늬, 왼쪽 위 빨간 정사각형 안에 흰 별 1개",
+    "tip": "미국·라이베리아식 줄무늬 레이아웃에 아프리카 색(초-노 줄무늬 + 빨간 칸 흰 별)을 입히면 서아프리카 토고!",
+    "similar": [
+      "lr",
+      "gw",
+      "gh",
+      "bf"
+    ]
+  },
+  {
+    "code": "gn",
+    "name": "기니",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "코나크리",
+    "clueGeo": "세계 최대 보크사이트 매장량을 보유한 서아프리카 대서양 연안국 (수도: 코나크리)",
+    "clueFlag": "빨강·노랑·초록 세로 3색기",
+    "tip": "말리(초-노-빨)의 완벽한 좌우 반전! \"기니\"는 빨간색이 깃대 왼쪽에 먼저 오는 빨-노-초 세로 3색기.",
+    "similar": [
+      "ml",
+      "sn",
+      "cm",
+      "gw"
+    ]
+  },
+  {
+    "code": "gw",
+    "name": "기니비사우",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "비사우",
+    "clueGeo": "서아프리카의 소형 포르투갈어권 국가, 캐슈넛 수출 비중이 매우 높음 (수도: 비사우)",
+    "clueFlag": "왼쪽 빨간 세로 띠(가운데 검은 별 1개), 오른쪽 위 노랑·아래 초록 가로 2등분",
+    "tip": "베냉(왼쪽 초록)과 모양은 똑같지만 왼쪽이 \"빨간 기둥 + 검은 별\"이면 기니비사우! (오른쪽은 위 노랑·아래 초록)",
+    "similar": [
+      "bj",
+      "gh",
+      "tg",
+      "bf"
+    ]
+  },
+  {
+    "code": "sl",
+    "name": "시에라리온",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "프리타운",
+    "clueGeo": "국명이 \"사자의 산\"을 뜻하는 서아프리카 대서양 연안국 (수도: 프리타운)",
+    "clueFlag": "초록·하양·파랑 가로 3색기",
+    "tip": "가봉(초-노-파)의 가운데 노랑을 \"하양\"으로 바꾸면 시에라리온! 우즈베키스탄과 달리 별·초승달 없이 깔끔해요.",
+    "similar": [
+      "ga",
+      "uz",
+      "ls",
+      "nl"
+    ]
+  },
+  {
+    "code": "lr",
+    "name": "라이베리아",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "몬로비아",
+    "clueGeo": "미국 해방 노예들이 세운 서아프리카 공화국, 선박 편의치적국으로 유명 (수도: 몬로비아)",
+    "clueFlag": "빨강·하양 11개 가로줄, 왼쪽 위 파란 정사각형 안에 큰 흰 별 1개",
+    "tip": "미국 성조기를 심플하게 줄인 버전! 파란 네모 안에 별 50개 대신 \"커다란 흰 별 딱 1개\"만 있으면 라이베리아.",
+    "similar": [
+      "us",
+      "my",
+      "tg",
+      "cl"
+    ]
+  },
+  {
+    "code": "gm",
+    "name": "감비아",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "반줄",
+    "clueGeo": "세네갈에 둘러싸여 강을 따라 길쭉하게 뻗은 아프리카 본토 최소 면적국 (수도: 반줄)",
+    "clueFlag": "빨강·파랑·초록 가로 3줄, 가운데 파란 줄 위아래에 얇은 흰 선",
+    "tip": "빨간 태양(위)과 초록 숲(아래) 사이로 \"파란 감비아강\"이 흰 강둑을 끼고 흐르는 풍경 그대로의 국기 = 감비아!",
+    "similar": [
+      "ke",
+      "bw",
+      "sl",
+      "az"
+    ]
+  },
+  {
+    "code": "mr",
+    "name": "모리타니",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "누악쇼트",
+    "clueGeo": "사하라 사막의 눈(리샤트 구조)과 대서양 어장이 있는 북서아프리카 국가 (수도: 누악쇼트)",
+    "clueFlag": "위아래 얇은 빨간 띠, 가운데 초록 바탕에 웃는 입 모양의 누운 노란 초승달과 별",
+    "tip": "초록 바탕에 \"노란 초승달이 스마일(◡)처럼 위로 누워 웃고\" 있고 위아래에 빨간 줄이 있으면 모리타니!",
+    "similar": [
+      "mv",
+      "pk",
+      "dz",
+      "tm"
+    ]
+  },
+  {
+    "code": "cv",
+    "name": "카보베르데",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "프라이아",
+    "clueGeo": "세네갈 서쪽 대서양의 10개 화산섬으로 이루어진 포르투갈어권 섬나라 (수도: 프라이아)",
+    "clueFlag": "파란 바탕 아래쪽에 하양·빨강·하양 얇은 가로줄, 왼쪽에 노란 별 10개가 원형 배치",
+    "tip": "유럽연합(EU)처럼 노란 별이 동그랗게 모여 있지만, 별이 왼쪽 아래로 치우쳐 있고 빨강·하양 띠를 가로지르면 카보베르데!",
+    "similar": [
+      "ba",
+      "xk",
+      "nr",
+      "tv"
+    ]
+  },
+  {
+    "code": "ga",
+    "name": "가봉",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "리브르빌",
+    "clueGeo": "국토 대부분이 적도 열대우림으로 덮인 중앙아프리카 산유국 (수도: 리브르빌)",
+    "clueFlag": "초록·노랑·파랑 가로 3색기",
+    "tip": "시에라리온(초-흰-파)의 가운데가 하양 대신 \"노란색(적도 태양)\"이면 가봉! 초록 숲 + 노란 적도 + 파란 바다.",
+    "similar": [
+      "sl",
+      "rw",
+      "ua",
+      "ls"
+    ]
+  },
+  {
+    "code": "gq",
+    "name": "적도 기니",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "말라보",
+    "clueGeo": "아프리카 유일의 스페인어 공용어 국가, 본토와 비오코섬으로 구성 (수도: 말라보)",
+    "clueFlag": "초록·하양·빨강 가로 3줄, 왼쪽 파란 삼각형, 정중앙 흰 줄에 나무와 별 6개 방패 문장",
+    "tip": "초-흰-빨 가로줄 + 왼쪽 \"파란 삼각형\" + 가운데 나무 방패 문장! 기니(세로)·기니비사우(빨간 기둥)와 완전히 달라요.",
+    "similar": [
+      "dj",
+      "sd",
+      "cz",
+      "ps"
+    ]
+  },
+  {
+    "code": "cf",
+    "name": "중앙아프리카 공화국",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "방기",
+    "clueGeo": "아프리카 대륙 정중앙에 위치한 다이아몬드 매장 내륙국 (수도: 방기)",
+    "clueFlag": "파랑·하양·초록·노랑 4개 가로줄 정중앙을 세로 빨간 띠가 수직 관통, 왼쪽 위 노란 별",
+    "tip": "파-흰-초-노 4줄 가로 줄무늬 한가운데를 \"빨간 세로 기둥\"이 푹 뚫고 지나가는 독특한 디자인 = 중앙아프리카 공화국!",
+    "similar": [
+      "mu",
+      "sc",
+      "zw",
+      "ss"
+    ]
+  },
+  {
+    "code": "st",
+    "name": "상투메 프린시페",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "상투메",
+    "clueGeo": "적도 부근 기니만의 두 화산섬으로 이루어진 아프리카 최소권 국가 (수도: 상투메)",
+    "clueFlag": "초록·넓은 노랑·초록 가로 3줄, 왼쪽 빨간 삼각형, 가운데 노란 줄에 검은 별 2개",
+    "tip": "초-노-초 + 왼쪽 빨간 삼각형 + 가운데 \"검은 별 2개(두 개의 섬: 상투메와 프린시페)\"! 별 2개가 핵심 포인트.",
+    "similar": [
+      "gh",
+      "ps",
+      "sd",
+      "kn"
+    ]
+  },
+  {
+    "code": "km",
+    "name": "코모로",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "모로니",
+    "clueGeo": "마다가스카르 북서쪽 인도양의 화산 군도, 일랑일랑 향수 원료 산지 (수도: 모로니)",
+    "clueFlag": "노랑·하양·빨강·파랑 4색 가로줄, 왼쪽 초록 삼각형 안에 흰 초승달과 세로로 선 별 4개",
+    "tip": "노-흰-빨-파 4줄 무지개 + 왼쪽 \"초록 삼각형 속 초승달과 별 4개(4개 섬)\"! 색이 화려한 이슬람 섬나라 = 코모로.",
+    "similar": [
+      "sc",
+      "mu",
+      "cf",
+      "dj"
+    ]
+  },
+  {
+    "code": "mu",
+    "name": "모리셔스",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "포트루이스",
+    "clueGeo": "마다가스카르 동쪽 인도양의 휴양 섬나라, 멸종한 도도새의 고향 (수도: 포트루이스)",
+    "clueFlag": "빨강·파랑·노랑·초록 4색 가로 줄무늬 (문양 없음)",
+    "tip": "구글 로고 4색을 그대로 쌓은 듯한 \"빨-파-노-초\" 4단 가로 줄무늬! 문양 없이 깔끔한 4색 가로줄은 전 세계에서 모리셔스뿐.",
+    "similar": [
+      "sc",
+      "cf",
+      "km",
+      "am"
+    ]
+  },
+  {
+    "code": "sc",
+    "name": "세이셸",
+    "region": "아프리카",
+    "tier": 3,
+    "capital": "빅토리아",
+    "clueGeo": "인도양 서부의 115개 화강암·산호섬 휴양지, 아프리카 최소 인구국 (수도: 빅토리아)",
+    "clueFlag": "왼쪽 아래 모서리에서 파랑·노랑·빨강·하양·초록 5색 쐐기가 부채꼴로 뻗어 나감",
+    "tip": "왼쪽 아래 구석에서 \"파-노-빨-흰-초 5색 부채살\"이 쫙 펼쳐지는 역동적인 깃발! 우크라이나+헝가리를 합친 듯한 세이셸.",
+    "similar": [
+      "mu",
+      "km",
+      "za",
+      "mh"
+    ]
+  },
+  {
+    "code": "us",
+    "name": "미국",
+    "region": "아메리카",
+    "tier": 1,
+    "capital": "워싱턴 D.C.",
+    "clueGeo": "북아메리카의 초강대국, 50개 주로 이루어진 연방 공화국 (수도: 워싱턴 D.C.)",
+    "clueFlag": "빨강·하양 13개 가로줄과 왼쪽 위 파란 칸 안에 50개의 흰 별",
+    "tip": "성조기와 닮은 라이베리아(별 1개)·말레이시아(초승달)와 구별! 파란 칸에 별 50개가 빼곡하면 미국.",
+    "similar": [
+      "lr",
+      "my",
+      "cu"
+    ]
+  },
+  {
+    "code": "ca",
+    "name": "캐나다",
+    "region": "아메리카",
+    "tier": 1,
+    "capital": "오타와",
+    "clueGeo": "세계에서 두 번째로 넓은 나라, 나이아가라 폭포와 메이플 시럽 (수도: 오타와)",
+    "clueFlag": "양옆 빨강, 가운데 넓은 흰 바탕에 커다란 빨간 단풍잎",
+    "tip": "페루(빨-흰-빨)의 가운데에 큼직한 빨간 단풍잎 하나만 딱 얹으면 캐나다!",
+    "similar": [
+      "pe",
+      "lb",
+      "at",
+      "ch"
+    ]
+  },
+  {
+    "code": "mx",
+    "name": "멕시코",
+    "region": "아메리카",
+    "tier": 1,
+    "capital": "멕시코시티",
+    "clueGeo": "아즈텍·마야 문명의 본고장이자 타코·데킬라의 북미 국가 (수도: CDMX)",
+    "clueFlag": "초록·하양·빨강 세로 3색기 가운데 선인장 위 독수리가 뱀을 문 문장",
+    "tip": "이탈리아 국기와 색이 완전히 같지만, 가운데 흰 줄에 독수리 문장이 들어가면 멕시코!",
+    "similar": [
+      "it",
+      "hu",
+      "ie",
+      "bo"
+    ]
+  },
+  {
+    "code": "cu",
+    "name": "쿠바",
+    "region": "아메리카",
+    "tier": 1,
+    "capital": "아바나",
+    "clueGeo": "카리브해 최대의 섬나라, 올드카와 살사 음악의 본고장 (수도: 아바나)",
+    "clueFlag": "파랑·하양 5개 가로줄 왼쪽에 흰 별 1개가 든 빨간 삼각형",
+    "tip": "푸에르토리코와 색 반전 관계이지만 UN 회원국 중엔 쿠바가 대표! 파란 줄 3개 + 빨간 삼각형 + 흰 별 1개.",
+    "similar": [
+      "us",
+      "cz",
+      "ph",
+      "lr"
+    ]
+  },
+  {
+    "code": "jm",
+    "name": "자메이카",
+    "region": "아메리카",
+    "tier": 2,
+    "capital": "킹스턴",
+    "clueGeo": "카리브해의 섬나라, 레게 음악과 단거리 육상 강국 (수도: 킹스턴)",
+    "clueFlag": "노란 대각선 X자 십자가가 위아래 초록, 양옆 검정 삼각형을 나눔",
+    "tip": "전 세계 국기 중 빨강·파랑·하양이 하나도 안 들어간 유일한 국기! 초록·검정·노랑 X자 조합 = 자메이카.",
+    "similar": [
+      "za",
+      "gy",
+      "vu",
+      "tt"
+    ]
+  },
+  {
+    "code": "br",
+    "name": "브라질",
+    "region": "아메리카",
+    "tier": 1,
+    "capital": "브라질리아",
+    "clueGeo": "남아메리카 최대 국가, 아마존 열대우림과 삼바·축구의 나라 (수도: 1960년 조성된 계획도시)",
+    "clueFlag": "초록 바탕 가운데 노란 마름모, 그 안에 흰 띠가 감긴 파란 천구의",
+    "tip": "초록 바탕 + 노란 다이아몬드 + 파란 지구본 모양의 독보적인 디자인. 한 번 보면 절대 안 헷갈리는 브라질!",
+    "similar": [
+      "vc",
+      "gy",
+      "jm",
+      "ar"
+    ]
+  },
+  {
+    "code": "ar",
+    "name": "아르헨티나",
+    "region": "아메리카",
+    "tier": 1,
+    "capital": "부에노스아이레스",
+    "clueGeo": "남미 남단의 탱고와 팜파스 초원의 나라 (수도: 부에노스아이레스)",
+    "clueFlag": "하늘색·하양·하늘색 가로 3줄 가운데 얼굴이 그려진 노란 태양",
+    "tip": "우루과이와 같은 5월의 태양 문양! 줄무늬가 딱 3줄(하늘-흰-하늘)이고 중앙에 태양이 있으면 아르헨티나.",
+    "similar": [
+      "uy",
+      "hn",
+      "ni",
+      "sv"
+    ]
+  },
+  {
+    "code": "cl",
+    "name": "칠레",
+    "region": "아메리카",
+    "tier": 1,
+    "capital": "산티아고",
+    "clueGeo": "안데스산맥을 따라 남북으로 길게 뻗은 나라, 이스터섬 보유 (수도: 산티아고)",
+    "clueFlag": "위쪽 하양·아래쪽 빨강 2등분, 왼쪽 위 파란 정사각형 안에 흰 별 1개",
+    "tip": "미국 텍사스 주기와 헷갈리지만 국가는 칠레뿐! 체코와 색은 같아도 파란 영역이 삼각형이 아닌 네모 + 흰 별이면 칠레.",
+    "similar": [
+      "cz",
+      "cu",
+      "pl",
+      "us"
+    ]
+  },
+  {
+    "code": "co",
+    "name": "콜롬비아",
+    "region": "아메리카",
+    "tier": 1,
+    "capital": "보고타",
+    "clueGeo": "남미 북서부, 카리브해와 태평양에 모두 접하며 커피가 유명 (수도: 보고타)",
+    "clueFlag": "위쪽 절반이 넓은 노랑, 아래쪽 절반을 파랑·빨강이 반씩 나눈 가로 3색기",
+    "tip": "에콰도르·베네수엘라와 노-파-빨 형제 국기! 문장도 별도 없이 깨끗하고 노란 줄이 유독 2배 넓으면 콜롬비아.",
+    "similar": [
+      "ec",
+      "ve",
+      "ro",
+      "am"
+    ]
+  },
+  {
+    "code": "pe",
+    "name": "페루",
+    "region": "아메리카",
+    "tier": 1,
+    "capital": "리마",
+    "clueGeo": "잉카 문명의 마추픽추와 나스카 지상화가 있는 안데스 국가 (수도: 리마)",
+    "clueFlag": "빨강·하양·빨강 세로 3색기 (문양 없음)",
+    "tip": "캐나다에서 단풍잎을 떼어내면 페루! 오스트리아(가로 빨-흰-빨)를 90도 세우면 세로 페루가 됩니다.",
+    "similar": [
+      "ca",
+      "at",
+      "lv",
+      "lb"
+    ]
+  },
+  {
+    "code": "pa",
+    "name": "파나마",
+    "region": "아메리카",
+    "tier": 2,
+    "capital": "파나마시티",
+    "clueGeo": "태평양과 대서양을 잇는 유명 운하가 있는 중미 최남단 지협 국가",
+    "clueFlag": "4등분 체스판 구조: 흰 칸에 파란 별(왼쪽 위)·빨간 별(오른쪽 아래), 나머지는 빨강·파랑 칸",
+    "tip": "4칸 바둑판 국기! 도미니카 공화국은 가운데 흰 십자가가 있지만, 파나마는 깔끔한 4분할에 파란 별·빨간 별이 대각선으로 배치.",
+    "similar": [
+      "do",
+      "cl",
+      "cu",
+      "cr"
+    ]
+  },
+  {
+    "code": "cr",
+    "name": "코스타리카",
+    "region": "아메리카",
+    "tier": 2,
+    "capital": "산호세",
+    "clueGeo": "군대가 없는 중미의 생태관광 천국 (수도: 산호세)",
+    "clueFlag": "파랑·하양·두꺼운 빨강·하양·파랑 5단 가로 줄무늬",
+    "tip": "태국 국기와 색 순서가 정확히 반대! 태국은 가운데가 파랑, 코스타리카는 가운데가 빨강(라틴의 열정 = 빨강)으로 외우세요.",
+    "similar": [
+      "th",
+      "kp",
+      "nl",
+      "pa"
+    ]
+  },
+  {
+    "code": "gt",
+    "name": "과테말라",
+    "region": "아메리카",
+    "tier": 2,
+    "capital": "과테말라시티",
+    "clueGeo": "마야 유적 티칼과 안티구아 고대 도시가 위치한 중미 최대 인구 국가",
+    "clueFlag": "하늘색·하양·하늘색 세로 3색기 가운데 케찰 새와 교차된 총·칼 문장",
+    "tip": "중미의 하늘-흰-하늘 형제들 중 유일하게 세로 줄무늬! 세로 하늘-흰-하늘에 초록 새(케찰)가 앉아 있으면 과테말라.",
+    "similar": [
+      "sv",
+      "ni",
+      "hn",
+      "ar"
+    ]
+  },
+  {
+    "code": "hn",
+    "name": "온두라스",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "테구시갈파",
+    "clueGeo": "과테말라와 니카라과 사이의 중미 국가, 코판 마야 유적 (수도: 테구시갈파)",
+    "clueFlag": "청록빛 하늘색·하양·하늘색 가로 3줄 가운데 파란 별 5개가 X자 모양으로 배치",
+    "tip": "중미 하늘-흰-하늘 3형제 구별법: 별 5개가 주사위 5처럼 찍혀 있으면 온두라스(별 5개 = 중미 5개국 연방)!",
+    "similar": [
+      "ni",
+      "sv",
+      "gt",
+      "ar"
+    ]
+  },
+  {
+    "code": "sv",
+    "name": "엘살바도르",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "산살바도르",
+    "clueGeo": "중미에서 면적이 가장 작고 태평양에만 접한 나라 (수도: 산살바도르)",
+    "clueFlag": "짙은 파랑·하양·파랑 가로 3줄 가운데 둥근 문장(삼각형 화산과 월계수)",
+    "tip": "니카라과와 쌍둥이! 바탕 파란색이 더 진하고 중앙 문장 둘레를 초록 월계수가 감싸고 있으면 엘살바도르.",
+    "similar": [
+      "ni",
+      "hn",
+      "gt",
+      "ar"
+    ]
+  },
+  {
+    "code": "ni",
+    "name": "니카라과",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "마나과",
+    "clueGeo": "중미에서 면적이 가장 넓으며 거대한 호수가 있는 나라 (수도: 마나과)",
+    "clueFlag": "파랑·하양·파랑 가로 3줄 가운데 금빛 글씨가 둘러진 정삼각형 무지개 문장",
+    "tip": "엘살바도르와 쌍둥이! 월계수 잎 없이 깔끔한 금색 삼각형 안에 보라빛 무지개가 들어가면 니카라과.",
+    "similar": [
+      "sv",
+      "hn",
+      "gt",
+      "ar"
+    ]
+  },
+  {
+    "code": "bz",
+    "name": "벨리즈",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "벨모판",
+    "clueGeo": "중미 유일의 영어 공용어 국가, 그레이트 블루홀 다이빙 명소 (수도: 벨모판)",
+    "clueFlag": "파란 바탕 위아래 얇은 빨간 띠, 가운데 큰 흰 원 안에 벌목꾼 두 사람 문장",
+    "tip": "세계 국기 중 사람이 큼직하게 그려진 보기 드문 국기! 파란 바탕 위아래 빨간 테두리 + 사람 둘이 도끼·노를 들면 벨리즈.",
+    "similar": [
+      "gt",
+      "sv",
+      "ht",
+      "kh"
+    ]
+  },
+  {
+    "code": "do",
+    "name": "도미니카 공화국",
+    "region": "아메리카",
+    "tier": 2,
+    "capital": "산토도밍고",
+    "clueGeo": "히스파니올라섬 동쪽을 차지하며 메이저리그 야구 스타를 다수 배출 (수도: 산토도밍고)",
+    "clueFlag": "가운데 큰 흰 십자가가 파랑·빨강 4칸을 나누고 중앙에 작은 문장 배치",
+    "tip": "파나마와 닮았지만 가운데를 가로지르는 굵은 흰 십자가(+)가 있으면 도미니카 공화국!",
+    "similar": [
+      "pa",
+      "ht",
+      "cu",
+      "cr"
+    ]
+  },
+  {
+    "code": "ht",
+    "name": "아이티",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "포르토프랭스",
+    "clueGeo": "히스파니올라섬 서쪽에 위치한 중남미 최초의 흑인 독립국 (수도: 포르토프랭스)",
+    "clueFlag": "위쪽 파랑·아래쪽 빨강 2색기 정중앙에 흰 네모 박스 속 야자수·대포 문장",
+    "tip": "리히텐슈타인과 파랑·빨강 가로 2색기가 똑같지만, 한가운데에 흰 스티커처럼 네모난 문장이 붙어 있으면 아이티!",
+    "similar": [
+      "li",
+      "do",
+      "bz",
+      "ua"
+    ]
+  },
+  {
+    "code": "bs",
+    "name": "바하마",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "나소",
+    "clueGeo": "미국 플로리다 남동쪽 700여 개 산호섬으로 이루어진 휴양국 (수도: 나소)",
+    "clueFlag": "청록·노랑·청록 가로 3줄 왼쪽에 검은 삼각형",
+    "tip": "에메랄드빛 바다(청록) 사이에 모래사장(노랑), 왼쪽에 검은 삼각형! 카리브해 휴양지 색감 = 바하마.",
+    "similar": [
+      "gy",
+      "cu",
+      "dj",
+      "ps"
+    ]
+  },
+  {
+    "code": "bb",
+    "name": "바베이도스",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "브리지타운",
+    "clueGeo": "소앤틸리스 제도 가장 동쪽의 섬나라, 가수 리한나의 고향 (수도: 브리지타운)",
+    "clueFlag": "파랑·노랑·파랑 세로 3색기 가운데 검은 포세이돈 삼지창 머리",
+    "tip": "가운데 노란 줄에 부러진 검은 삼지창(포세이돈 창)이 딱 꽂혀 있으면 고민 없이 바베이도스!",
+    "similar": [
+      "vc",
+      "lc",
+      "ro",
+      "ad"
+    ]
+  },
+  {
+    "code": "tt",
+    "name": "트리니다드 토바고",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "포트오브스페인",
+    "clueGeo": "베네수엘라 북동쪽 앞바다의 두 섬나라, 스틸팬 악기의 발상지 (수도: 포트오브스페인)",
+    "clueFlag": "빨간 바탕을 왼쪽 위에서 오른쪽 아래로 가로지르는 흰 테두리의 검은 대각선 띠",
+    "tip": "빨간 바탕을 찢듯 왼쪽 위에서 오른쪽 아래로 내려긋는 검은 띠(\\)! 대각선 방향이 다른 콩고·탄자니아와 구별하세요.",
+    "similar": [
+      "cg",
+      "tz",
+      "kn",
+      "na"
+    ]
+  },
+  {
+    "code": "ag",
+    "name": "앤티가 바부다",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "세인트존스",
+    "clueGeo": "카리브해의 365개 해변으로 유명한 쌍둥이 섬나라 (수도: 세인트존스)",
+    "clueFlag": "양옆 빨간 삼각형이 V자 모양을 만들고 안쪽에 검정(노란 반원 해)·파랑·하양 층이 배치",
+    "tip": "빨간 커튼이 양옆으로 V자처럼 열리면서 검은 밤하늘 위로 떠오르는 노란 해와 바다를 보여주는 국기 = 앤티가 바부다.",
+    "similar": [
+      "lc",
+      "gd",
+      "bs",
+      "jm"
+    ]
+  },
+  {
+    "code": "dm",
+    "name": "도미니카 연방",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "로조",
+    "clueGeo": "카리브해의 자연 섬나라, 공화국과 달리 소앤틸리스 제도에 위치 (수도: 로조)",
+    "clueFlag": "초록 바탕에 노랑·검정·하양 3중 십자가, 중앙 빨간 원 안에 보라색 앵무새",
+    "tip": "전 세계 국기 중 보라색이 큼직하게 쓰인 희귀 국기! 초록 바탕 가운데 보라색 앵무새와 초록 별 10개가 있으면 도미니카 연방.",
+    "similar": [
+      "gd",
+      "vc",
+      "kn",
+      "gy"
+    ]
+  },
+  {
+    "code": "gd",
+    "name": "그레나다",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "세인트조지스",
+    "clueGeo": "육두구(넛메그) 생산으로 \"향신료의 섬\"이라 불리는 카리브해 섬나라 (수도: 세인트조지스)",
+    "clueFlag": "별 6개가 찍힌 빨간 액자 테두리 안에 노랑·초록 삼각형 4개와 왼쪽 육두구 열매",
+    "tip": "빨간 액자 테두리에 노란 별이 박혀 있고, 왼쪽 초록 삼각형 안에 갈색 열매(육두구)가 그려져 있으면 그레나다!",
+    "similar": [
+      "jm",
+      "gy",
+      "dm",
+      "vc"
+    ]
+  },
+  {
+    "code": "kn",
+    "name": "세인트키츠 네비스",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "바스테르",
+    "clueGeo": "아메리카 대륙에서 면적과 인구가 가장 작은 주권국 (수도: 바스테르)",
+    "clueFlag": "노란 테두리의 검은 대각선(/) 안에 흰 별 2개, 위쪽 초록·아래쪽 빨강 삼각형",
+    "tip": "탄자니아·콩고와 대각선(/) 방향은 같지만, 검은 띠 한가운데에 흰 별 2개가 나란히 올라가고 있으면 세인트키츠 네비스.",
+    "similar": [
+      "tz",
+      "tt",
+      "cg",
+      "sb"
+    ]
+  },
+  {
+    "code": "lc",
+    "name": "세인트루시아",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "캐스트리스",
+    "clueGeo": "쌍둥이 화산 봉우리 피톤스(Pitons)로 유명한 카리브해 섬나라 (수도: 캐스트리스)",
+    "clueFlag": "하늘색 바탕 가운데 흰 테두리의 검은 뾰족 삼각형과 그 아래 겹친 노란 삼각형",
+    "tip": "하늘색 바다 위에 뾰족한 화산(검은 삼각형)과 모래사장(노란 삼각형)을 미니멀하게 그린 로고 같은 국기 = 세인트루시아!",
+    "similar": [
+      "ag",
+      "bb",
+      "bs",
+      "vc"
+    ]
+  },
+  {
+    "code": "vc",
+    "name": "세인트빈센트 그레나딘",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "킹스타운",
+    "clueGeo": "카리브해 남부의 32개 섬과 암초로 이루어진 나라 (수도: 킹스타운)",
+    "clueFlag": "파랑·넓은 노랑·초록 세로 3색기 가운데 초록 마름모 3개가 V자 모양으로 배치",
+    "tip": "가운데 넓은 노란 칸에 초록 다이아몬드 3개가 V자(Vincent의 V!)를 이루고 있으면 세인트빈센트 그레나딘.",
+    "similar": [
+      "bb",
+      "br",
+      "rw",
+      "lc"
+    ]
+  },
+  {
+    "code": "ve",
+    "name": "베네수엘라",
+    "region": "아메리카",
+    "tier": 2,
+    "capital": "카라카스",
+    "clueGeo": "세계 최고 높이 앙헬 폭포와 풍부한 석유 매장량을 가진 남미 북부국 (수도: 카라카스)",
+    "clueFlag": "노랑·파랑·빨강 같은 폭 가로 3색기, 가운데 파란 줄에 흰 별 8개가 아치형으로 배치",
+    "tip": "콜롬비아·에콰도르와 노-파-빨 삼형제! 가운데 파란 줄에 흰 별 8개가 무지개처럼 둥글게 깔려 있으면 베네수엘라.",
+    "similar": [
+      "co",
+      "ec",
+      "am",
+      "ro"
+    ]
+  },
+  {
+    "code": "ec",
+    "name": "에콰도르",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "키토",
+    "clueGeo": "국명이 \"적도\"를 뜻하며 갈라파고스 제도를 영토로 둔 나라 (수도: 키토)",
+    "clueFlag": "위쪽 넓은 노랑·파랑·빨강 가로 3색기 정중앙에 콘도르가 올라앉은 화려한 문장",
+    "tip": "콜롬비아 국기(넓은 노랑 + 파랑 + 빨강) 한가운데에 독수리(콘도르) 문장을 붙이면 에콰도르!",
+    "similar": [
+      "co",
+      "ve",
+      "bo",
+      "pe"
+    ]
+  },
+  {
+    "code": "uy",
+    "name": "우루과이",
+    "region": "아메리카",
+    "tier": 2,
+    "capital": "몬테비데오",
+    "clueGeo": "초대 FIFA 월드컵 개최국이자 우승국인 남미 남동부 국가 (수도: 몬테비데오)",
+    "clueFlag": "하양·파랑 9개 가로 줄무늬, 왼쪽 위 흰 정사각형 안에 노란 태양",
+    "tip": "그리스(십자가) 대신 노란 태양이 왼쪽 위 구석에! 아르헨티나와 같은 태양이지만 줄무늬가 9줄이면 우루과이.",
+    "similar": [
+      "ar",
+      "gr",
+      "us",
+      "my"
+    ]
+  },
+  {
+    "code": "py",
+    "name": "파라과이",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "아순시온",
+    "clueGeo": "남미의 내륙국, 앞면과 뒷면 문장이 다른 유일한 국기 보유 (수도: 아순시온)",
+    "clueFlag": "빨강·하양·파랑 가로 3색기 가운데 둥근 국장(별과 월계수)",
+    "tip": "네덜란드 국기(빨-흰-파) 한가운데에 동그란 뱃지(별 문장)를 붙이면 파라과이! 참고로 뒷면은 사자 그림입니다.",
+    "similar": [
+      "nl",
+      "hr",
+      "lu",
+      "rs"
+    ]
+  },
+  {
+    "code": "bo",
+    "name": "볼리비아",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "수크레",
+    "clueGeo": "우유니 소금사막과 세계 최고 고도 행정수도 라파스가 있는 내륙국 (수도: 수크레)",
+    "clueFlag": "빨강·노랑·초록 가로 3색기",
+    "tip": "아프리카 가나(별 있음)·에티오피아(원 있음)와 같은 빨-노-초 가로 3색기지만, 별이나 원 없이 깔끔하면 남미 볼리비아!",
+    "similar": [
+      "gh",
+      "mm",
+      "lt",
+      "et"
+    ]
+  },
+  {
+    "code": "gy",
+    "name": "가이아나",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "조지타운",
+    "clueGeo": "남미 대륙 유일의 영어 공용어 국가, 카이에투르 폭포 (수도: 조지타운)",
+    "clueFlag": "초록 바탕에 오른쪽으로 뻗은 흰 테두리 노란 화살촉, 그 안에 검은 테두리 빨간 삼각형",
+    "tip": "화살촉이 두 겹으로 겹친 날렵한 국기! 초록 바탕에 노란 삼각형 + 빨간 삼각형이 겹쳐 오른쪽을 찌르면 가이아나.",
+    "similar": [
+      "sr",
+      "za",
+      "vu",
+      "jm"
+    ]
+  },
+  {
+    "code": "sr",
+    "name": "수리남",
+    "region": "아메리카",
+    "tier": 3,
+    "capital": "파라마리보",
+    "clueGeo": "남미 최소 면적 국가이자 유일한 네덜란드어 공용어 국가 (수도: 파라마리보)",
+    "clueFlag": "초록·하양·넓은 빨강·하양·초록 가로 줄무늬 정중앙에 큰 노란 별 1개",
+    "tip": "가운데 넓은 빨간 띠에 큰 노란 별 하나! 위아래가 초록이면 남미 수리남, 파랑이면 태국/코스타리카 계열입니다.",
+    "similar": [
+      "gy",
+      "th",
+      "cr",
+      "vn"
+    ]
+  },
+  {
+    "code": "au",
+    "name": "호주",
+    "region": "오세아니아",
+    "tier": 1,
+    "capital": "캔버라",
+    "clueGeo": "오세아니아 최대 대륙 국가, 캥거루와 오페라하우스로 유명 (수도: 캔버라)",
+    "clueFlag": "파란 바탕 왼쪽 위 유니언잭, 아래 큰 7각별과 오른쪽 흰색 남십자성",
+    "tip": "뉴질랜드와 쌍둥이! 별이 하얗고 갯수가 더 많으며(6개), 유니언잭 바로 아래에 커다란 7각별이 있으면 호주.",
+    "similar": [
+      "nz",
+      "fj",
+      "tv",
+      "gb"
+    ]
+  },
+  {
+    "code": "nz",
+    "name": "뉴질랜드",
+    "region": "오세아니아",
+    "tier": 1,
+    "capital": "웰링턴",
+    "clueGeo": "남태평양의 두 큰 섬나라, 키위 새와 마오리족 문화 (수도: 웰링턴)",
+    "clueFlag": "파란 바탕 왼쪽 위 유니언잭, 오른쪽에 흰 테두리가 둘러진 빨간 별 4개",
+    "tip": "호주와 헷갈릴 땐 별 색깔을 확인! 빨간 별 4개만 깔끔하게 떠 있고 유니언잭 아래 큰 별이 없으면 뉴질랜드.",
+    "similar": [
+      "au",
+      "tv",
+      "fj",
+      "gb"
+    ]
+  },
+  {
+    "code": "pg",
+    "name": "파푸아뉴기니",
+    "region": "오세아니아",
+    "tier": 2,
+    "capital": "포트모르즈비",
+    "clueGeo": "뉴기니섬 동쪽 절반을 차지하며 800여 개 언어가 공존 (수도: 포트모르즈비)",
+    "clueFlag": "대각선으로 검정·빨강이 나뉘고 흰 남십자성과 노란 극락조가 그려진 깃발",
+    "tip": "대각선 분할 국기 중 노란 극락조(새)가 날아오르는 모습과 흰 남십자성이 보이면 무조건 파푸아뉴기니!",
+    "similar": [
+      "sb",
+      "bn",
+      "tl",
+      "vu"
+    ]
+  },
+  {
+    "code": "fj",
+    "name": "피지",
+    "region": "오세아니아",
+    "tier": 2,
+    "capital": "수바",
+    "clueGeo": "남태평양 멜라네시아의 휴양 섬나라, 럭비 강국 (수도: 수바)",
+    "clueFlag": "하늘색 바탕 왼쪽 위 유니언잭, 오른쪽에 사자·야자수 등이 든 방패 문장",
+    "tip": "호주·뉴질랜드는 짙은 남색이지만 피지는 맑은 하늘색! 오른쪽에 방패 문장이 큼직하게 들어가면 피지.",
+    "similar": [
+      "tv",
+      "au",
+      "nz",
+      "gb"
+    ]
+  },
+  {
+    "code": "sb",
+    "name": "솔로몬 제도",
+    "region": "오세아니아",
+    "tier": 3,
+    "capital": "호니아라",
+    "clueGeo": "파푸아뉴기니 동쪽 멜라네시아의 군도 국가 (수도: 호니아라)",
+    "clueFlag": "노란 대각선 띠가 파랑(왼쪽 위)과 초록(오른쪽 아래)을 가르고 흰 별 5개가 배치",
+    "tip": "노란 사선으로 파랑·초록을 가른 점은 탄자니아와 닮았지만, 왼쪽 위에 흰 별 5개가 주사위 5 모양으로 찍혀 있으면 솔로몬 제도.",
+    "similar": [
+      "tz",
+      "cd",
+      "kn",
+      "pg"
+    ]
+  },
+  {
+    "code": "vu",
+    "name": "바누아투",
+    "region": "오세아니아",
+    "tier": 3,
+    "capital": "포트빌라",
+    "clueGeo": "피지 서쪽 남태평양의 Y자형 화산 군도 국가 (수도: 포트빌라)",
+    "clueFlag": "빨강·초록 바탕을 검은 테두리의 노란 Y자 띠가 가르고 왼쪽 삼각형 안에 멧돼지 송곳니 문양",
+    "tip": "남아공처럼 옆으로 누운 Y자 국기! 남아공보다 색이 단순(빨강·초록·검정·노랑)하고 왼쪽에 동그란 송곳니 고리가 있으면 바누아투.",
+    "similar": [
+      "za",
+      "gy",
+      "jm",
+      "pg"
+    ]
+  },
+  {
+    "code": "ws",
+    "name": "사모아",
+    "region": "오세아니아",
+    "tier": 3,
+    "capital": "아피아",
+    "clueGeo": "폴리네시아 서부에 위치한 두 주섬으로 이루어진 나라 (수도: 아피아)",
+    "clueFlag": "빨간 바탕 왼쪽 위 파란 직사각형 안에 흰색 남십자성 5개",
+    "tip": "대만(청천백일기)과 구도가 똑같지만 파란 칸 안에 태양 대신 흰 별 5개(남십자성)가 박혀 있으면 사모아!",
+    "similar": [
+      "tw",
+      "mm",
+      "to",
+      "au"
+    ]
+  },
+  {
+    "code": "ki",
+    "name": "키리바시",
+    "region": "오세아니아",
+    "tier": 3,
+    "capital": "타라와",
+    "clueGeo": "적도와 날짜변경선이 지나는 태평양 산호초 섬나라 (수도: 타라와)",
+    "clueFlag": "위쪽 빨간 하늘에 노란 군함조와 떠오르는 태양, 아래쪽은 흰·파란 물결 무늬",
+    "tip": "바다 물결 위로 해가 뜨고 그 위를 노란 새(군함조)가 나는 한 폭의 일출 풍경화 국기 = 키리바시.",
+    "similar": [
+      "mh",
+      "pw",
+      "nr",
+      "fm"
+    ]
+  },
+  {
+    "code": "to",
+    "name": "통가",
+    "region": "오세아니아",
+    "tier": 3,
+    "capital": "누쿠알로파",
+    "clueGeo": "남태평양 폴리네시아에 유일하게 남은 입헌군주제 왕국 (수도: 누쿠알로파)",
+    "clueFlag": "빨간 바탕 왼쪽 위 흰 직사각형 안에 굵은 빨간 십자가",
+    "tip": "스위스 국기를 작게 줄여 색을 반전(흰 바탕 빨간 십자)한 뒤 빨간 천 구석에 붙여 놓은 모양 = 통가!",
+    "similar": [
+      "ch",
+      "ge",
+      "ws",
+      "dk"
+    ]
+  },
+  {
+    "code": "fm",
+    "name": "미크로네시아 연방",
+    "region": "오세아니아",
+    "tier": 3,
+    "capital": "팔리키르",
+    "clueGeo": "서태평양 600여 개 작은 섬이 4개 주로 연합한 나라 (수도: 팔리키르)",
+    "clueFlag": "연한 하늘색 바탕 가운데에 흰 별 4개가 마름모꼴로 배치",
+    "tip": "소말리아는 하늘색에 별 1개, 미크로네시아는 4개 주를 뜻하는 흰 별 4개가 동서남북 다이아몬드 모양으로 떠 있어요.",
+    "similar": [
+      "so",
+      "pw",
+      "hn",
+      "tv"
+    ]
+  },
+  {
+    "code": "mh",
+    "name": "마셜 제도",
+    "region": "오세아니아",
+    "tier": 3,
+    "capital": "마주로",
+    "clueGeo": "태평양 한가운데 환초 군도, 비키니 환초로 알려짐 (수도: 마주로)",
+    "clueFlag": "짙은 파란 바탕 왼쪽 아래에서 오른쪽 위로 뻗는 주황·하양 쐐기 띠와 왼쪽 위 큰 24각 흰 별",
+    "tip": "왼쪽 아래서 오른쪽 위로 뾰족하게 뻗어 나가는 주황·흰 빗살 띠 + 햇살 같은 24각 별 = 마셜 제도.",
+    "similar": [
+      "nr",
+      "ki",
+      "fm",
+      "sb"
+    ]
+  },
+  {
+    "code": "pw",
+    "name": "팔라우",
+    "region": "오세아니아",
+    "tier": 3,
+    "capital": "응게룰무드",
+    "clueGeo": "필리핀 동쪽 서태평양의 다이빙 천국 섬나라 (수도: 응게룰무드)",
+    "clueFlag": "하늘색 바탕에 중심보다 약간 왼쪽으로 치우친 노란 원(보름달)",
+    "tip": "일본·방글라데시와 같은 원형 국기! 파란 바다 위에 노란 보름달이 살짝 왼쪽으로 쏠려 떠 있으면 팔라우.",
+    "similar": [
+      "jp",
+      "bd",
+      "fm",
+      "so"
+    ]
+  },
+  {
+    "code": "tv",
+    "name": "투발루",
+    "region": "오세아니아",
+    "tier": 3,
+    "capital": "푸나푸티",
+    "clueGeo": "해수면 상승 위기로 유명한 9개 환초의 소국, .tv 도메인 원산지 (수도: 푸나푸티)",
+    "clueFlag": "하늘색 바탕 왼쪽 위 유니언잭, 오른쪽에 노란 별 9개가 지도 모양으로 흩어져 배치",
+    "tip": "피지처럼 하늘색 바탕 + 유니언잭이지만, 방패 대신 노란 별 9개가 불규칙하게 뿌려져 있으면 투발루!",
+    "similar": [
+      "fj",
+      "au",
+      "nz",
+      "fm"
+    ]
+  },
+  {
+    "code": "nr",
+    "name": "나우루",
+    "region": "오세아니아",
+    "tier": 3,
+    "capital": "야렌",
+    "clueGeo": "세계에서 가장 작은 섬 공화국, 과거 인광석 채굴로 부유했음 (수도: 야렌)",
+    "clueFlag": "남색 바탕 한가운데를 가르는 얇은 노란 가로선, 그 아래 왼쪽에 12각 흰 별",
+    "tip": "노란 가로선이 적도! 적도 바로 아래쪽에 흰 별(나우루 섬 위치)이 콕 찍혀 있는 지도형 국기 = 나우루.",
+    "similar": [
+      "mh",
+      "fm",
+      "so"
+    ]
+  }
+];
+
+
+const STORAGE_KEY = 'flag_quiz_progress_v1';
+const TOTAL_COUNTRIES = COUNTRIES.length; // 197
+const MAX_QUESTIONS = 10;
+const MAX_LIVES = 3;
+const MAX_HINTS = 3;
+
+const COUNTRY_BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
+
+// ============================================================================
+// Storage Layer
+// ============================================================================
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { unlocked: [], stats: {} };
+    const parsed = JSON.parse(raw);
+    const unlocked = Array.isArray(parsed.unlocked)
+      ? parsed.unlocked.filter((code) => COUNTRY_BY_CODE.has(code))
+      : [];
+    const stats = parsed.stats && typeof parsed.stats === 'object' ? parsed.stats : {};
+    return { unlocked: Array.from(new Set(unlocked)), stats };
+  } catch {
+    return { unlocked: [], stats: {} };
+  }
+}
+
+function saveProgress(progress) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Ignore quota/private-mode storage errors cleanly
+  }
+}
+
+// ============================================================================
+// App State
+// ============================================================================
+
+const state = {
+  screen: 'start', // 'start' | 'play' | 'result' | 'dex'
+  progress: loadProgress(),
+
+  // Start screen selections
+  config: {
+    mode: 'flag-to-name', // 'flag-to-name' | 'name-to-flag' | 'mixed'
+    region: '전 세계',
+    tier: 1 // 1 | 2 | 3
+  },
+
+  // Active quiz session
+  session: null,
+
+  // Encyclopedia filters
+  dex: {
+    region: '전체',
+    status: 'all', // 'all' | 'unlocked' | 'locked' | 'wrong'
+    query: ''
+  }
+};
+
+let autoAdvanceTimer = null;
+
+// ============================================================================
+// DOM References
+// ============================================================================
+
+const $ = (id) => document.getElementById(id);
+
+const screens = {
+  start: $('screen-start'),
+  play: $('screen-play'),
+  result: $('screen-result'),
+  dex: $('screen-dex')
+};
+
+const dom = {
+  // Start
+  startDexCount: $('start-dex-count'),
+  modeSelector: $('mode-selector'),
+  regionSelector: $('region-selector'),
+  tierSelector: $('tier-selector'),
+  tierCount1: $('tier-count-1'),
+  tierCount2: $('tier-count-2'),
+  tierCount3: $('tier-count-3'),
+  poolFallbackNotice: $('pool-fallback-notice'),
+  btnStartGame: $('btn-start-game'),
+  startBtnSub: $('start-btn-sub'),
+  btnStartReview: $('btn-start-review'),
+  reviewCountPill: $('review-count-pill'),
+  btnOpenDex: $('btn-open-dex'),
+
+  // Play
+  btnQuitGame: $('btn-quit-game'),
+  playReviewBadge: $('play-review-badge'),
+  playProgressText: $('play-progress-text'),
+  playProgressFill: $('play-progress-fill'),
+  playHearts: $('play-hearts'),
+  btnUseHint: $('btn-use-hint'),
+  hintCountText: $('hint-count-text'),
+  questionFlagMode: $('question-flag-mode'),
+  questionFlagImg: $('question-flag-img'),
+  questionNameMode: $('question-name-mode'),
+  questionRegionBadge: $('question-region-badge'),
+  questionCountryName: $('question-country-name'),
+  hintBanner: $('hint-banner'),
+  hintBannerText: $('hint-banner-text'),
+  choicesContainer: $('choices-container'),
+
+  // Wrong modal
+  wrongModal: $('wrong-modal'),
+  wrongModalTitle: $('wrong-modal-title'),
+  wrongChosenImg: $('wrong-chosen-img'),
+  wrongChosenName: $('wrong-chosen-name'),
+  wrongCorrectImg: $('wrong-correct-img'),
+  wrongCorrectName: $('wrong-correct-name'),
+  wrongSimilarAlert: $('wrong-similar-alert'),
+  wrongSimilarText: $('wrong-similar-text'),
+  wrongMetaTag: $('wrong-meta-tag'),
+  wrongTipText: $('wrong-tip-text'),
+  btnNextQuestion: $('btn-next-question'),
+
+  // Result
+  resultScore: $('result-score'),
+  resultStatusBadge: $('result-status-badge'),
+  resultHearts: $('result-hearts'),
+  resultUnlockPill: $('result-unlock-pill'),
+  resultReviewHeading: $('result-review-heading'),
+  resultWrongList: $('result-wrong-list'),
+  resultDexStat: $('result-dex-stat'),
+  resultDexFill: $('result-dex-fill'),
+  btnRetryWrong: $('btn-retry-wrong'),
+  btnPlayAgain: $('btn-play-again'),
+  btnGoHome: $('btn-go-home'),
+
+  // Dex
+  btnDexBack: $('btn-dex-back'),
+  dexHeaderStat: $('dex-header-stat'),
+  dexProgressFill: $('dex-progress-fill'),
+  dexProgressPct: $('dex-progress-pct'),
+  dexSearchInput: $('dex-search-input'),
+  btnDexSearchClear: $('btn-dex-search-clear'),
+  dexRegionTabs: $('dex-region-tabs'),
+  dexStatusFilters: $('dex-status-filters'),
+  dexGrid: $('dex-grid'),
+  dexEmpty: $('dex-empty'),
+
+  // Dex Detail Modal
+  dexDetailModal: $('dex-detail-modal'),
+  btnCloseDexDetail: $('btn-close-dex-detail'),
+  dexDetailImg: $('dex-detail-img'),
+  dexDetailName: $('dex-detail-name'),
+  dexDetailRegion: $('dex-detail-region'),
+  dexDetailCapital: $('dex-detail-capital'),
+  dexDetailTip: $('dex-detail-tip'),
+  dexDetailClueGeo: $('dex-detail-clue-geo'),
+  dexDetailClueFlag: $('dex-detail-clue-flag'),
+  dexStatCorrect: $('dex-stat-correct'),
+  dexStatWrong: $('dex-stat-wrong'),
+  dexStatRate: $('dex-stat-rate'),
+  dexDetailSimilarSection: $('dex-detail-similar-section'),
+  dexDetailSimilarList: $('dex-detail-similar-list')
+};
+
+// ============================================================================
+// Helpers
+// ============================================================================
+
+function flagUrl(code) {
+  return `https://flagcdn.com/w320/${code}.png`;
+}
+
+function setFlagImage(imgEl, code, altText) {
+  if (!imgEl) return;
+  let attempt = 0;
+  imgEl.onerror = () => {
+    attempt += 1;
+    if (attempt === 1) {
+      imgEl.src = `https://flagcdn.com/w320/${code}.png?r=1`;
+    } else if (attempt === 2) {
+      imgEl.src = `https://flagcdn.com/h240/${code}.png`;
+    } else {
+      imgEl.onerror = null;
+    }
+  };
+  imgEl.alt = altText || '국기 이미지';
+  imgEl.src = flagUrl(code);
+}
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderHeartsHtml(lives, max = MAX_LIVES) {
+  let html = '';
+  for (let i = 0; i < max; i++) {
+    const lost = i >= lives ? ' is-lost' : '';
+    html += `<svg class="heart-icon${lost}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>`;
+  }
+  return html;
+}
+
+function getRegionPool(region) {
+  if (region === '전 세계') return COUNTRIES;
+  return COUNTRIES.filter((c) => c.region === region);
+}
+
+function getEligiblePool(region, tier) {
+  const regionPool = getRegionPool(region);
+  const filtered = regionPool.filter((c) => c.tier <= tier);
+  const fallbackUsed = filtered.length < MAX_QUESTIONS;
+  return {
+    pool: fallbackUsed ? regionPool : filtered,
+    rawCount: filtered.length,
+    regionCount: regionPool.length,
+    fallbackUsed
+  };
+}
+
+function getReviewCountries() {
+  const stats = state.progress.stats || {};
+  const list = [];
+  for (const [code, stat] of Object.entries(stats)) {
+    const wrong = Number(stat?.wrong || 0);
+    const correct = Number(stat?.correct || 0);
+    if (wrong > 0 && COUNTRY_BY_CODE.has(code)) {
+      const total = wrong + correct;
+      list.push({
+        country: COUNTRY_BY_CODE.get(code),
+        wrong,
+        correct,
+        errorRate: total > 0 ? wrong / total : 1
+      });
+    }
+  }
+  list.sort((a, b) => {
+    if (b.errorRate !== a.errorRate) return b.errorRate - a.errorRate;
+    if (b.wrong !== a.wrong) return b.wrong - a.wrong;
+    return a.correct - b.correct;
+  });
+  return list.map((item) => item.country);
+}
+
+function preloadImages(codes) {
+  for (const code of codes) {
+    const img = new Image();
+    img.src = flagUrl(code);
+  }
+}
+
+function showScreen(name) {
+  clearTimeout(autoAdvanceTimer);
+  state.screen = name;
+  Object.entries(screens).forEach(([key, el]) => {
+    el.classList.toggle('is-active', key === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ============================================================================
+// 01. Start Screen Logic
+// ============================================================================
+
+function updateStartScreen() {
+  const unlockedCount = state.progress.unlocked.length;
+  dom.startDexCount.textContent = `${unlockedCount}/${TOTAL_COUNTRIES}`;
+
+  // Mode buttons
+  dom.modeSelector.querySelectorAll('.segment-btn').forEach((btn) => {
+    const selected = btn.dataset.mode === state.config.mode;
+    btn.classList.toggle('is-selected', selected);
+    btn.setAttribute('aria-checked', String(selected));
+  });
+
+  // Region chips
+  dom.regionSelector.querySelectorAll('.chip-btn').forEach((btn) => {
+    const selected = btn.dataset.region === state.config.region;
+    btn.classList.toggle('is-selected', selected);
+    btn.setAttribute('aria-checked', String(selected));
+  });
+
+  // Tier counts for active region
+  const regionPool = getRegionPool(state.config.region);
+  const c1 = regionPool.filter((c) => c.tier <= 1).length;
+  const c2 = regionPool.filter((c) => c.tier <= 2).length;
+  const c3 = regionPool.length;
+
+  dom.tierCount1.textContent = state.config.region === '전 세계' ? `주요 ${c1}개국` : `${c1}개국`;
+  dom.tierCount2.textContent = `${c2}개국`;
+  dom.tierCount3.textContent = `${c3}개국`;
+
+  dom.tierSelector.querySelectorAll('.tier-card').forEach((btn) => {
+    const selected = Number(btn.dataset.tier) === state.config.tier;
+    btn.classList.toggle('is-selected', selected);
+    btn.setAttribute('aria-checked', String(selected));
+  });
+
+  // Fallback notice
+  const { fallbackUsed, regionCount } = getEligiblePool(state.config.region, state.config.tier);
+  if (fallbackUsed) {
+    dom.poolFallbackNotice.textContent = `10개 미만 → ${state.config.region} 전체(${regionCount}개국) 자동 출제`;
+    dom.poolFallbackNotice.classList.remove('is-hidden');
+  } else {
+    dom.poolFallbackNotice.classList.add('is-hidden');
+  }
+
+  dom.startBtnSub.textContent = `(${MAX_QUESTIONS}문제 · 목숨 ${MAX_LIVES}개)`;
+
+  // Review mode CTA
+  const reviewList = getReviewCountries();
+  if (reviewList.length > 0) {
+    dom.btnStartReview.classList.remove('is-hidden');
+    dom.reviewCountPill.textContent = `${reviewList.length}개국`;
+  } else {
+    dom.btnStartReview.classList.add('is-hidden');
+  }
+}
+
+// ============================================================================
+// 02. Quiz Session & Distractor Algorithm
+// ============================================================================
+
+function pickDistractors(answer, effectiveTier, isReview) {
+  const chosen = [];
+  const used = new Set([answer.code]);
+
+  const addCandidate = (country) => {
+    if (!country || used.has(country.code) || chosen.length >= 3) return false;
+    used.add(country.code);
+    chosen.push(country);
+    return true;
+  };
+
+  const useSimilar = isReview || effectiveTier >= 2;
+
+  if (useSimilar && Array.isArray(answer.similar) && answer.similar.length > 0) {
+    const similarCandidates = shuffle(
+      answer.similar.map((code) => COUNTRY_BY_CODE.get(code)).filter(Boolean)
+    );
+    const targetSimilarCount = Math.min(similarCandidates.length, Math.random() < 0.55 ? 2 : 1);
+    for (let i = 0; i < targetSimilarCount; i++) {
+      addCandidate(similarCandidates[i]);
+    }
+  }
+
+  // Fill remaining from same region first
+  const sameRegion = shuffle(COUNTRIES.filter((c) => c.region === answer.region && !used.has(c.code)));
+  if (effectiveTier === 1 && !isReview) {
+    // Easy mode: mix same region and worldwide pool for natural variety
+    const easySameRegion = sameRegion.filter((c) => c.tier <= 2);
+    const easyWorld = shuffle(COUNTRIES.filter((c) => c.tier <= 2 && !used.has(c.code)));
+    for (const c of easySameRegion.slice(0, 2)) addCandidate(c);
+    for (const c of easyWorld) {
+      if (chosen.length >= 3) break;
+      addCandidate(c);
+    }
+  } else {
+    for (const c of sameRegion) {
+      if (chosen.length >= 3) break;
+      addCandidate(c);
+    }
+  }
+
+  // Ultimate fallback from full 197 list
+  if (chosen.length < 3) {
+    for (const c of shuffle(COUNTRIES)) {
+      if (chosen.length >= 3) break;
+      addCandidate(c);
+    }
+  }
+
+  return shuffle([answer, ...chosen]);
+}
+
+function resolveQuestionMode(configMode) {
+  if (configMode === 'mixed') {
+    return Math.random() < 0.5 ? 'flag-to-name' : 'name-to-flag';
+  }
+  return configMode;
+}
+
+function startQuizSession({ kind = 'normal', customCountries = null } = {}) {
+  let targets = [];
+  let effectiveTier = state.config.tier;
+  const isReview = kind === 'review' || kind === 'retry-wrong';
+
+  if (kind === 'retry-wrong' && Array.isArray(customCountries)) {
+    targets = shuffle(customCountries).slice(0, MAX_QUESTIONS);
+  } else if (kind === 'review') {
+    targets = getReviewCountries().slice(0, MAX_QUESTIONS);
+    if (targets.length === 0) return;
+  } else {
+    const { pool, fallbackUsed } = getEligiblePool(state.config.region, state.config.tier);
+    if (fallbackUsed) effectiveTier = 3;
+    targets = shuffle(pool).slice(0, Math.min(MAX_QUESTIONS, pool.length));
+  }
+
+  const questions = targets.map((country) => {
+    const qMode = resolveQuestionMode(state.config.mode);
+    const choices = pickDistractors(country, effectiveTier, isReview);
+    return {
+      country,
+      qMode,
+      choices
+    };
+  });
+
+  state.session = {
+    kind,
+    questions,
+    currentIndex: 0,
+    score: 0,
+    lives: MAX_LIVES,
+    hintsLeft: MAX_HINTS,
+    hintUsedOnCurrent: false,
+    locked: false,
+    wrongModalOpen: false,
+    newUnlocks: 0,
+    wrongList: []
+  };
+
+  // Preload all session flag images upfront for instant transitions
+  const allSessionCodes = new Set();
+  for (const q of questions) {
+    allSessionCodes.add(q.country.code);
+    for (const c of q.choices) allSessionCodes.add(c.code);
+  }
+  preloadImages(allSessionCodes);
+
+  dom.wrongModal.classList.add('is-hidden');
+  showScreen('play');
+  renderCurrentQuestion();
+}
+
+function renderCurrentQuestion() {
+  const s = state.session;
+  if (!s) return;
+
+  if (document.activeElement && typeof document.activeElement.blur === 'function') {
+    document.activeElement.blur();
+  }
+
+  const q = s.questions[s.currentIndex];
+  const total = s.questions.length;
+
+  s.locked = false;
+  s.hintUsedOnCurrent = false;
+
+  // Topbar
+  dom.playReviewBadge.classList.toggle('is-hidden', s.kind === 'normal');
+  dom.playReviewBadge.textContent = s.kind === 'retry-wrong' ? '오답 재도전' : '오답 복습';
+  dom.playProgressText.textContent = `${s.currentIndex + 1} / ${total}`;
+  dom.playProgressFill.style.width = `${((s.currentIndex + 1) / total) * 100}%`;
+  dom.playHearts.innerHTML = renderHeartsHtml(s.lives);
+  dom.hintCountText.textContent = String(s.hintsLeft);
+  dom.btnUseHint.disabled = s.hintsLeft <= 0;
+
+  // Hide hint banner
+  dom.hintBanner.classList.add('is-hidden');
+  dom.hintBannerText.textContent = '';
+
+  // Question card
+  if (q.qMode === 'flag-to-name') {
+    dom.questionFlagMode.classList.remove('is-hidden');
+    dom.questionNameMode.classList.add('is-hidden');
+    setFlagImage(dom.questionFlagImg, q.country.code, '퀴즈 국기 이미지');
+  } else {
+    dom.questionFlagMode.classList.add('is-hidden');
+    dom.questionNameMode.classList.remove('is-hidden');
+    dom.questionRegionBadge.textContent = q.country.region;
+    dom.questionCountryName.textContent = q.country.name;
+  }
+
+  // Choices
+  dom.choicesContainer.innerHTML = '';
+  dom.choicesContainer.className = `choices-container mode-${q.qMode}`;
+
+  q.choices.forEach((choice, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.code = choice.code;
+    btn.dataset.index = String(idx);
+
+    if (q.qMode === 'flag-to-name') {
+      btn.className = 'choice-btn choice-text-btn';
+      btn.innerHTML = `
+        <span class="choice-key tabular">${idx + 1}</span>
+        <span class="choice-label">${choice.name}</span>
+      `;
+    } else {
+      btn.className = 'choice-btn choice-flag-btn';
+      btn.setAttribute('aria-label', `${idx + 1}번 국기 보기`);
+      btn.innerHTML = `
+        <div class="choice-flag-head">
+          <span class="choice-key tabular">${idx + 1}</span>
+        </div>
+        <div class="flag-slot">
+          <img class="flag-img" src="" alt="국기 보기 ${idx + 1}" />
+        </div>
+      `;
+      setFlagImage(btn.querySelector('img'), choice.code, `국기 보기 ${idx + 1}`);
+    }
+
+    btn.addEventListener('click', () => handleChoiceSelect(choice.code));
+    dom.choicesContainer.appendChild(btn);
+  });
+
+  // Preload upcoming question images
+  const nextQ = s.questions[s.currentIndex + 1];
+  if (nextQ) {
+    const codes = [nextQ.country.code, ...nextQ.choices.map((c) => c.code)];
+    preloadImages(codes);
+  }
+}
+
+function handleUseHint() {
+  const s = state.session;
+  if (!s || s.locked || s.wrongModalOpen || s.hintUsedOnCurrent || s.hintsLeft <= 0) return;
+
+  const q = s.questions[s.currentIndex];
+  s.hintsLeft -= 1;
+  s.hintUsedOnCurrent = true;
+
+  dom.hintCountText.textContent = String(s.hintsLeft);
+  dom.btnUseHint.disabled = true;
+
+  const clueText = q.qMode === 'flag-to-name' ? q.country.clueGeo : q.country.clueFlag;
+  dom.hintBannerText.textContent = clueText;
+  dom.hintBanner.classList.remove('is-hidden');
+}
+
+function recordAnswer(code, isCorrect) {
+  const stats = state.progress.stats;
+  if (!stats[code]) {
+    stats[code] = { correct: 0, wrong: 0 };
+  }
+  if (isCorrect) {
+    stats[code].correct += 1;
+    if (!state.progress.unlocked.includes(code)) {
+      state.progress.unlocked.push(code);
+      if (state.session) state.session.newUnlocks += 1;
+    }
+  } else {
+    stats[code].wrong += 1;
+  }
+  saveProgress(state.progress);
+}
+
+function handleChoiceSelect(selectedCode) {
+  const s = state.session;
+  if (!s || s.locked || s.wrongModalOpen) return;
+
+  s.locked = true;
+  const q = s.questions[s.currentIndex];
+  const answer = q.country;
+  const isCorrect = selectedCode === answer.code;
+
+  // Disable hint while transitioning
+  dom.btnUseHint.disabled = true;
+
+  // Visual highlight on all buttons
+  const buttons = dom.choicesContainer.querySelectorAll('.choice-btn');
+  buttons.forEach((btn) => {
+    btn.disabled = true;
+    const code = btn.dataset.code;
+    if (code === answer.code) {
+      btn.classList.add('is-correct');
+    } else if (code === selectedCode && !isCorrect) {
+      btn.classList.add('is-wrong');
+    } else {
+      btn.classList.add('is-dimmed');
+    }
+  });
+
+  if (isCorrect) {
+    s.score += 1;
+    recordAnswer(answer.code, true);
+    autoAdvanceTimer = setTimeout(() => {
+      advanceOrFinish();
+    }, 800);
+  } else {
+    s.lives = Math.max(0, s.lives - 1);
+    dom.playHearts.innerHTML = renderHeartsHtml(s.lives);
+    recordAnswer(answer.code, false);
+
+    const chosenCountry = COUNTRY_BY_CODE.get(selectedCode);
+    s.wrongList.push({
+      country: answer,
+      chosen: chosenCountry
+    });
+
+    autoAdvanceTimer = setTimeout(() => {
+      openWrongModal(chosenCountry, answer);
+    }, 280);
+  }
+}
+
+// ============================================================================
+// 03. Wrong Answer Sheet / Modal
+// ============================================================================
+
+function openWrongModal(chosen, answer) {
+  const s = state.session;
+  if (!s) return;
+  s.wrongModalOpen = true;
+
+  if (s.lives <= 0) {
+    dom.wrongModalTitle.textContent = '게임 오버 💔';
+  } else {
+    dom.wrongModalTitle.textContent = `앗, 틀렸어요! 💔 (남은 목숨 ${s.lives})`;
+  }
+
+  setFlagImage(dom.wrongChosenImg, chosen.code, `${chosen.name} 국기`);
+  dom.wrongChosenName.textContent = chosen.name;
+
+  setFlagImage(dom.wrongCorrectImg, answer.code, `${answer.name} 국기`);
+  dom.wrongCorrectName.textContent = answer.name;
+
+  const isSimilarPair =
+    (Array.isArray(answer.similar) && answer.similar.includes(chosen.code)) ||
+    (Array.isArray(chosen.similar) && chosen.similar.includes(answer.code));
+
+  if (isSimilarPair) {
+    dom.wrongSimilarText.textContent = '자주 헷갈리는 닮은꼴 국기예요! 색상과 문양 차이를 비교해 보세요.';
+    dom.wrongSimilarAlert.classList.remove('is-hidden');
+  } else {
+    dom.wrongSimilarAlert.classList.add('is-hidden');
+  }
+
+  dom.wrongMetaTag.textContent = `${answer.region} · 수도 ${answer.capital}`;
+  dom.wrongTipText.textContent = answer.tip;
+
+  const isEnd = s.lives <= 0 || s.currentIndex >= s.questions.length - 1;
+  dom.btnNextQuestion.textContent = isEnd ? '결과 보기 →' : '다음 문제로 →';
+
+  dom.wrongModal.classList.remove('is-hidden');
+  dom.btnNextQuestion.focus();
+}
+
+function closeWrongModalAndAdvance() {
+  const s = state.session;
+  if (!s || !s.wrongModalOpen) return;
+  s.wrongModalOpen = false;
+  dom.wrongModal.classList.add('is-hidden');
+  advanceOrFinish();
+}
+
+function advanceOrFinish() {
+  const s = state.session;
+  if (!s) return;
+
+  if (s.lives <= 0 || s.currentIndex >= s.questions.length - 1) {
+    renderResultScreen();
+    showScreen('result');
+    return;
+  }
+
+  s.currentIndex += 1;
+  renderCurrentQuestion();
+}
+
+// ============================================================================
+// 04. Result Screen
+// ============================================================================
+
+function renderResultScreen() {
+  const s = state.session;
+  if (!s) return;
+
+  const total = s.questions.length;
+  const isGameOver = s.lives <= 0;
+  const isPerfect = !isGameOver && s.score === total;
+
+  dom.resultScore.textContent = `${s.score} / ${total}`;
+
+  dom.resultStatusBadge.classList.toggle('is-gameover', isGameOver);
+  if (isGameOver) {
+    dom.resultStatusBadge.textContent = '💔 게임 오버';
+  } else if (isPerfect) {
+    dom.resultStatusBadge.textContent = '🏆 완벽 클리어!';
+  } else {
+    dom.resultStatusBadge.textContent = `🎉 ${s.score}개국 클리어!`;
+  }
+
+  dom.resultHearts.innerHTML = renderHeartsHtml(s.lives);
+  dom.resultUnlockPill.textContent =
+    s.newUnlocks > 0 ? `+${s.newUnlocks} 신규 도감 해금` : '신규 도감 해금 없음';
+
+  // Wrong list
+  dom.resultWrongList.innerHTML = '';
+  if (s.wrongList.length === 0) {
+    dom.resultReviewHeading.textContent = '이번 판 기록';
+    dom.resultWrongList.innerHTML = `
+      <div class="perfect-card">
+        <div class="perfect-card-title">모든 문제를 한 번에 맞혔어요!</div>
+        <div class="perfect-card-sub">다른 대륙이나 더 높은 난이도에도 도전해 보세요.</div>
+      </div>
+    `;
+    dom.btnRetryWrong.classList.add('is-hidden');
+  } else {
+    dom.resultReviewHeading.textContent = `이번 판 오답 복습 (${s.wrongList.length})`;
+    s.wrongList.forEach(({ country, chosen }) => {
+      const item = document.createElement('div');
+      item.className = 'wrong-review-item';
+      item.innerHTML = `
+        <div class="wrong-review-top">
+          <div class="flag-slot flag-slot-xs">
+            <img class="flag-img" src="${flagUrl(country.code)}" alt="${country.name} 국기" loading="lazy" />
+          </div>
+          <div class="wrong-review-info">
+            <span class="wrong-review-name">${country.name}</span>
+            <span class="wrong-review-sub">정답 · 내 선택: <strong>${chosen.name}</strong></span>
+          </div>
+        </div>
+        <div class="wrong-review-tip">💡 ${country.tip}</div>
+      `;
+      dom.resultWrongList.appendChild(item);
+    });
+    dom.btnRetryWrong.classList.remove('is-hidden');
+    dom.btnRetryWrong.textContent = `틀린 문제만 다시 풀기 (${s.wrongList.length}문제)`;
+  }
+
+  // Dex progress
+  const unlockedCount = state.progress.unlocked.length;
+  const pct = Math.round((unlockedCount / TOTAL_COUNTRIES) * 100);
+  dom.resultDexStat.textContent = `${unlockedCount} / ${TOTAL_COUNTRIES} (${pct}%)`;
+  dom.resultDexFill.style.width = `${pct}%`;
+}
+
+// ============================================================================
+// 05. Encyclopedia (Dex) Screen
+// ============================================================================
+
+function openDexScreen() {
+  showScreen('dex');
+  renderDex();
+}
+
+function renderDex() {
+  const unlockedSet = new Set(state.progress.unlocked);
+  const stats = state.progress.stats || {};
+  const unlockedCount = unlockedSet.size;
+  const pct = Math.round((unlockedCount / TOTAL_COUNTRIES) * 100);
+
+  dom.dexHeaderStat.textContent = `${unlockedCount} / ${TOTAL_COUNTRIES}`;
+  dom.dexProgressFill.style.width = `${pct}%`;
+  dom.dexProgressPct.textContent = `${pct}%`;
+
+  // Sync tab UI
+  dom.dexRegionTabs.querySelectorAll('.dex-tab').forEach((tab) => {
+    const selected = tab.dataset.region === state.dex.region;
+    tab.classList.toggle('is-selected', selected);
+    tab.setAttribute('aria-selected', String(selected));
+  });
+
+  dom.dexStatusFilters.querySelectorAll('.status-pill').forEach((pill) => {
+    pill.classList.toggle('is-selected', pill.dataset.status === state.dex.status);
+  });
+
+  const query = state.dex.query.trim().toLowerCase();
+  dom.btnDexSearchClear.classList.toggle('is-hidden', query.length === 0);
+
+  let list = COUNTRIES.filter((c) => {
+    if (state.dex.region !== '전체' && c.region !== state.dex.region) return false;
+
+    const isUnlocked = unlockedSet.has(c.code);
+    const wrongCount = Number(stats[c.code]?.wrong || 0);
+
+    if (state.dex.status === 'unlocked' && !isUnlocked) return false;
+    if (state.dex.status === 'locked' && isUnlocked) return false;
+    if (state.dex.status === 'wrong' && wrongCount <= 0) return false;
+
+    if (query.length > 0) {
+      if (!isUnlocked) return false;
+      const hay = `${c.name} ${c.capital}`.toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+
+    return true;
+  });
+
+  if (state.dex.status === 'wrong') {
+    list = [...list].sort((a, b) => {
+      const wa = Number(stats[a.code]?.wrong || 0);
+      const wb = Number(stats[b.code]?.wrong || 0);
+      return wb - wa;
+    });
+  }
+
+  dom.dexGrid.innerHTML = '';
+  if (list.length === 0) {
+    dom.dexEmpty.classList.remove('is-hidden');
+    return;
+  }
+
+  dom.dexEmpty.classList.add('is-hidden');
+  const fragment = document.createDocumentFragment();
+
+  for (const country of list) {
+    const isUnlocked = unlockedSet.has(country.code);
+    const wrongCount = Number(stats[country.code]?.wrong || 0);
+
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.setAttribute('role', 'listitem');
+    card.className = `dex-card ${isUnlocked ? 'is-unlocked' : 'is-locked'}`;
+
+    const wrongBadgeHtml =
+      wrongCount > 0 ? `<span class="dex-wrong-badge tabular">오답 ${wrongCount}</span>` : '';
+
+    if (isUnlocked) {
+      card.innerHTML = `
+        ${wrongBadgeHtml}
+        <div class="flag-slot">
+          <img class="flag-img" src="${flagUrl(country.code)}" alt="${country.name} 국기" loading="lazy" />
+        </div>
+        <span class="dex-card-name">${country.name}</span>
+      `;
+      card.addEventListener('click', () => openDexDetailModal(country.code));
+    } else {
+      card.disabled = true;
+      card.setAttribute('aria-label', '미수집 국가');
+      card.innerHTML = `
+        ${wrongBadgeHtml}
+        <div class="dex-locked-slot" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <span class="dex-card-name">???</span>
+      `;
+    }
+
+    fragment.appendChild(card);
+  }
+
+  dom.dexGrid.appendChild(fragment);
+}
+
+function openDexDetailModal(code) {
+  const country = COUNTRY_BY_CODE.get(code);
+  if (!country) return;
+
+  const unlockedSet = new Set(state.progress.unlocked);
+  const stat = state.progress.stats[code] || { correct: 0, wrong: 0 };
+  const correct = Number(stat.correct || 0);
+  const wrong = Number(stat.wrong || 0);
+  const total = correct + wrong;
+  const rate = total > 0 ? `${Math.round((correct / total) * 100)}%` : '-';
+
+  setFlagImage(dom.dexDetailImg, country.code, `${country.name} 국기`);
+  dom.dexDetailName.textContent = country.name;
+  dom.dexDetailRegion.textContent = country.region;
+  dom.dexDetailCapital.textContent = `수도: ${country.capital}`;
+  dom.dexDetailTip.textContent = country.tip;
+  dom.dexDetailClueGeo.textContent = country.clueGeo;
+  dom.dexDetailClueFlag.textContent = country.clueFlag;
+
+  dom.dexStatCorrect.textContent = `${correct}회`;
+  dom.dexStatWrong.textContent = `${wrong}회`;
+  dom.dexStatRate.textContent = rate;
+
+  // Similar countries
+  dom.dexDetailSimilarList.innerHTML = '';
+  const similarList = (country.similar || [])
+    .map((simCode) => COUNTRY_BY_CODE.get(simCode))
+    .filter(Boolean);
+
+  if (similarList.length === 0) {
+    dom.dexDetailSimilarSection.classList.add('is-hidden');
+  } else {
+    dom.dexDetailSimilarSection.classList.remove('is-hidden');
+    for (const sim of similarList) {
+      const simUnlocked = unlockedSet.has(sim.code);
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      if (simUnlocked) {
+        chip.className = 'similar-chip is-clickable';
+        chip.innerHTML = `
+          <img class="similar-chip-flag" src="${flagUrl(sim.code)}" alt="" />
+          <span>${sim.name}</span>
+        `;
+        chip.addEventListener('click', () => openDexDetailModal(sim.code));
+      } else {
+        chip.className = 'similar-chip is-locked';
+        chip.disabled = true;
+        chip.textContent = '🔒 미수집 국가';
+      }
+      dom.dexDetailSimilarList.appendChild(chip);
+    }
+  }
+
+  dom.dexDetailModal.classList.remove('is-hidden');
+}
+
+function closeDexDetailModal() {
+  dom.dexDetailModal.classList.add('is-hidden');
+}
+
+// ============================================================================
+// Event Bindings & Keyboard Shortcuts
+// ============================================================================
+
+function bindEvents() {
+  // Start screen
+  dom.modeSelector.addEventListener('click', (e) => {
+    const btn = e.target.closest('.segment-btn');
+    if (!btn) return;
+    state.config.mode = btn.dataset.mode;
+    updateStartScreen();
+  });
+
+  dom.regionSelector.addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip-btn');
+    if (!btn) return;
+    state.config.region = btn.dataset.region;
+    updateStartScreen();
+  });
+
+  dom.tierSelector.addEventListener('click', (e) => {
+    const btn = e.target.closest('.tier-card');
+    if (!btn) return;
+    state.config.tier = Number(btn.dataset.tier);
+    updateStartScreen();
+  });
+
+  dom.btnStartGame.addEventListener('click', () => {
+    startQuizSession({ kind: 'normal' });
+  });
+
+  dom.btnStartReview.addEventListener('click', () => {
+    startQuizSession({ kind: 'review' });
+  });
+
+  dom.btnOpenDex.addEventListener('click', openDexScreen);
+
+  // Play screen
+  dom.btnQuitGame.addEventListener('click', () => {
+    clearTimeout(autoAdvanceTimer);
+    dom.wrongModal.classList.add('is-hidden');
+    state.session = null;
+    updateStartScreen();
+    showScreen('start');
+  });
+
+  dom.btnUseHint.addEventListener('click', handleUseHint);
+
+  // Wrong modal
+  dom.btnNextQuestion.addEventListener('click', closeWrongModalAndAdvance);
+
+  // Result screen
+  dom.btnRetryWrong.addEventListener('click', () => {
+    if (!state.session || state.session.wrongList.length === 0) return;
+    const missedCountries = state.session.wrongList.map((item) => item.country);
+    startQuizSession({ kind: 'retry-wrong', customCountries: missedCountries });
+  });
+
+  dom.btnPlayAgain.addEventListener('click', () => {
+    const prevKind = state.session?.kind === 'review' ? 'review' : 'normal';
+    if (prevKind === 'review' && getReviewCountries().length === 0) {
+      startQuizSession({ kind: 'normal' });
+    } else {
+      startQuizSession({ kind: prevKind });
+    }
+  });
+
+  dom.btnGoHome.addEventListener('click', () => {
+    state.session = null;
+    updateStartScreen();
+    showScreen('start');
+  });
+
+  // Dex screen
+  dom.btnDexBack.addEventListener('click', () => {
+    updateStartScreen();
+    showScreen('start');
+  });
+
+  dom.dexRegionTabs.addEventListener('click', (e) => {
+    const tab = e.target.closest('.dex-tab');
+    if (!tab) return;
+    state.dex.region = tab.dataset.region;
+    renderDex();
+  });
+
+  dom.dexStatusFilters.addEventListener('click', (e) => {
+    const pill = e.target.closest('.status-pill');
+    if (!pill) return;
+    state.dex.status = pill.dataset.status;
+    renderDex();
+  });
+
+  dom.dexSearchInput.addEventListener('input', (e) => {
+    state.dex.query = e.target.value;
+    renderDex();
+  });
+
+  dom.btnDexSearchClear.addEventListener('click', () => {
+    state.dex.query = '';
+    dom.dexSearchInput.value = '';
+    renderDex();
+    dom.dexSearchInput.focus();
+  });
+
+  // Dex detail modal
+  dom.btnCloseDexDetail.addEventListener('click', closeDexDetailModal);
+  dom.dexDetailModal.addEventListener('click', (e) => {
+    if (e.target === dom.dexDetailModal) closeDexDetailModal();
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    // Escape closes dex detail modal
+    if (e.key === 'Escape' && !dom.dexDetailModal.classList.contains('is-hidden')) {
+      closeDexDetailModal();
+      return;
+    }
+
+    if (state.screen !== 'play' || !state.session) return;
+    const s = state.session;
+
+    if (s.wrongModalOpen) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        closeWrongModalAndAdvance();
+      }
+      return;
+    }
+
+    if (s.locked) return;
+
+    if (['1', '2', '3', '4'].includes(e.key)) {
+      const idx = Number(e.key) - 1;
+      const q = s.questions[s.currentIndex];
+      if (q && q.choices[idx]) {
+        e.preventDefault();
+        handleChoiceSelect(q.choices[idx].code);
+      }
+      return;
+    }
+
+    if (e.key === 'h' || e.key === 'H') {
+      e.preventDefault();
+      handleUseHint();
+    }
+  });
+}
+
+// ============================================================================
+// Init
+// ============================================================================
+
+function init() {
+  bindEvents();
+  updateStartScreen();
+  showScreen('start');
+}
+
+init();
+
+})();
+  </script>
+</body>
+</html>

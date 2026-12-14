@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>세계 국기 퀴즈 · 197개국 암기장</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-viewport">
+    <main class="app-shell" id="app-shell">
+
+      <!-- =====================================================
+           01. START SCREEN
+      ===================================================== -->
+      <section class="screen screen-start is-active" id="screen-start" aria-label="시작 화면">
+        <header class="start-header">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                <line x1="4" y1="22" x2="4" y2="15"></line>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1 class="brand-title">세계 국기 퀴즈</h1>
+              <p class="brand-sub">197개국 도감 &amp; 암기장</p>
+            </div>
+          </div>
+
+          <button type="button" class="dex-entry-btn" id="btn-open-dex" aria-label="국기 도감 열기">
+            <span class="dex-entry-top">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+              <span>도감</span>
+            </span>
+            <span class="dex-entry-count tabular" id="start-dex-count">0/197</span>
+          </button>
+        </header>
+
+        <div class="start-body">
+          <!-- Game Mode -->
+          <div class="config-group">
+            <label class="config-label">게임 모드</label>
+            <div class="segment-control" role="radiogroup" aria-label="게임 모드 선택" id="mode-selector">
+              <button type="button" class="segment-btn is-selected" data-mode="flag-to-name" role="radio" aria-checked="true">국기 → 나라</button>
+              <button type="button" class="segment-btn" data-mode="name-to-flag" role="radio" aria-checked="false">나라 → 국기</button>
+              <button type="button" class="segment-btn" data-mode="mixed" role="radio" aria-checked="false">랜덤 섞기</button>
+            </div>
+          </div>
+
+          <!-- Region -->
+          <div class="config-group">
+            <label class="config-label">출제 대륙 선택</label>
+            <div class="region-grid" role="radiogroup" aria-label="출제 대륙 선택" id="region-selector">
+              <button type="button" class="chip-btn is-selected" data-region="전 세계" role="radio" aria-checked="true">전 세계</button>
+              <button type="button" class="chip-btn" data-region="아시아" role="radio" aria-checked="false">아시아</button>
+              <button type="button" class="chip-btn" data-region="유럽" role="radio" aria-checked="false">유럽</button>
+              <button type="button" class="chip-btn" data-region="아프리카" role="radio" aria-checked="false">아프리카</button>
+              <button type="button" class="chip-btn" data-region="아메리카" role="radio" aria-checked="false">아메리카</button>
+              <button type="button" class="chip-btn" data-region="오세아니아" role="radio" aria-checked="false">오세아니아</button>
+            </div>
+          </div>
+
+          <!-- Difficulty -->
+          <div class="config-group">
+            <div class="config-label-row">
+              <label class="config-label">난이도 선택</label>
+              <span class="pool-notice is-hidden" id="pool-fallback-notice"></span>
+            </div>
+            <div class="tier-grid" role="radiogroup" aria-label="난이도 선택" id="tier-selector">
+              <button type="button" class="tier-card is-selected" data-tier="1" role="radio" aria-checked="true">
+                <span class="tier-title">쉬움</span>
+                <span class="tier-count tabular" id="tier-count-1">주요 50개국</span>
+              </button>
+              <button type="button" class="tier-card" data-tier="2" role="radio" aria-checked="false">
+                <span class="tier-title">보통</span>
+                <span class="tier-count tabular" id="tier-count-2">100개국</span>
+              </button>
+              <button type="button" class="tier-card" data-tier="3" role="radio" aria-checked="false">
+                <span class="tier-title">전체</span>
+                <span class="tier-count tabular" id="tier-count-3">197개국</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="start-footer">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-start-game">
+            <span class="btn-main-text">게임 시작</span>
+            <span class="btn-sub-text tabular" id="start-btn-sub">(10문제 · 목숨 3개)</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-review is-hidden" id="btn-start-review">
+            <span class="review-fire" aria-hidden="true">🔥</span>
+            <span>오답 복습 모드</span>
+            <span class="review-count-pill tabular" id="review-count-pill">0개국</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- =====================================================
+           02. PLAY SCREEN
+      ===================================================== -->
+      <section class="screen screen-play" id="screen-play" aria-label="퀴즈 플레이 화면">
+        <header class="play-topbar">
+          <button type="button" class="icon-pill-btn" id="btn-quit-game" aria-label="메인으로 나가기">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>나가기</span>
+          </button>
+
+          <div class="play-progress-wrap">
+            <div class="play-progress-top">
+              <span class="play-mode-badge is-hidden" id="play-review-badge">오답 복습</span>
+              <span class="play-progress-text tabular" id="play-progress-text">1 / 10</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="play-progress-fill" style="width: 10%"></div>
+            </div>
+          </div>
+
+          <div class="play-status-right">
+            <div class="hearts-row" id="play-hearts" aria-label="남은 목숨"></div>
+            <button type="button" class="hint-pill-btn" id="btn-use-hint" aria-label="힌트 보기 (단축키 H)">
+              <span aria-hidden="true">💡</span>
+              <span>힌트</span>
+              <span class="tabular" id="hint-count-text">3</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="play-body">
+          <!-- Question Card -->
+          <div class="question-card" id="question-card">
+            <!-- Flag -> Name prompt -->
+            <div class="question-flag-mode" id="question-flag-mode">
+              <div class="flag-stage">
+                <div class="flag-slot flag-slot-lg">
+                  <img id="question-flag-img" class="flag-img" src="" alt="문제 국기" />
+                </div>
+              </div>
+              <p class="question-prompt">이 국기는 어느 나라일까요?</p>
+            </div>
+
+            <!-- Name -> Flag prompt -->
+            <div class="question-name-mode is-hidden" id="question-name-mode">
+              <span class="region-badge" id="question-region-badge">유럽</span>
+              <h2 class="question-country-name" id="question-country-name">에스토니아</h2>
+              <p class="question-prompt">이 나라의 국기를 찾아보세요</p>
+            </div>
+          </div>
+
+          <!-- Hint Banner -->
+          <div class="hint-banner is-hidden" id="hint-banner" role="status" aria-live="polite">
+            <span class="hint-banner-icon" aria-hidden="true">💡</span>
+            <p class="hint-banner-text" id="hint-banner-text"></p>
+          </div>
+
+          <!-- Choices Container -->
+          <div class="choices-container" id="choices-container" role="list" aria-label="보기 목록"></div>
+        </div>
+
+        <footer class="play-shortcuts" aria-hidden="true">
+          <span><kbd>1</kbd>–<kbd>4</kbd> 보기 선택</span>
+          <span><kbd>H</kbd> 힌트</span>
+          <span><kbd>Enter</kbd> 다음 문제</span>
+        </footer>
+      </section>
+
+      <!-- =====================================================
+           04. RESULT SCREEN
+      ===================================================== -->
+      <section class="screen screen-result" id="screen-result" aria-label="퀴즈 결과 화면">
+        <header class="result-header">
+          <h2 class="screen-title">퀴즈 결과</h2>
+        </header>
+
+        <div class="result-body">
+          <div class="result-hero">
+            <div class="result-score tabular" id="result-score">8 / 10</div>
+            <div class="result-badge-row">
+              <span class="result-status-badge" id="result-status-badge">🎉 8개국 클리어!</span>
+            </div>
+            <div class="result-meta-row">
+              <div class="result-hearts" id="result-hearts" aria-label="남은 목숨"></div>
+              <span class="result-unlock-pill tabular" id="result-unlock-pill">+3 신규 도감 해금</span>
+            </div>
+          </div>
+
+          <!-- Wrong review list -->
+          <div class="result-section">
+            <h3 class="section-heading" id="result-review-heading">이번 판 오답 복습</h3>
+            <div class="result-wrong-list" id="result-wrong-list"></div>
+          </div>
+
+          <!-- Dex progress -->
+          <div class="result-dex-card">
+            <div class="result-dex-top">
+              <span class="result-dex-label">나의 도감 진행률</span>
+              <span class="result-dex-stat tabular" id="result-dex-stat">0 / 197 (0%)</span>
+            </div>
+            <div class="progress-track progress-track-md">
+              <div class="progress-fill" id="result-dex-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="result-footer">
+          <button type="button" class="btn btn-primary is-hidden" id="btn-retry-wrong">틀린 문제만 다시 풀기</button>
+          <button type="button" class="btn btn-secondary" id="btn-play-again">다시 도전</button>
+          <button type="button" class="btn btn-ghost" id="btn-go-home">메인으로</button>
+        </footer>
+      </section>
+
+      <!-- =====================================================
+           05. ENCYCLOPEDIA (DEX) SCREEN
+      ===================================================== -->
+      <section class="screen screen-dex" id="screen-dex" aria-label="국기 도감 화면">
+        <header class="dex-header">
+          <div class="dex-header-top">
+            <button type="button" class="icon-pill-btn" id="btn-dex-back" aria-label="시작 화면으로 돌아가기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>뒤로</span>
+            </button>
+            <h2 class="screen-title">국기 도감</h2>
+            <span class="dex-header-stat tabular" id="dex-header-stat">0 / 197</span>
+          </div>
+
+          <div class="dex-progress-wrap">
+            <div class="progress-track progress-track-sm">
+              <div class="progress-fill" id="dex-progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="dex-progress-pct tabular" id="dex-progress-pct">0%</span>
+          </div>
+
+          <!-- Search -->
+          <div class="dex-search-wrap">
+            <svg class="dex-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="dex-search-input" class="dex-search-input" placeholder="국가명 또는 수도 검색..." autocomplete="off" />
+            <button type="button" class="dex-search-clear is-hidden" id="btn-dex-search-clear" aria-label="검색어 지우기">✕</button>
+          </div>
+
+          <!-- Region tabs -->
+          <div class="dex-region-tabs" id="dex-region-tabs" role="tablist" aria-label="도감 대륙 필터">
+            <button type="button" class="dex-tab is-selected" data-region="전체" role="tab" aria-selected="true">전체</button>
+            <button type="button" class="dex-tab" data-region="아시아" role="tab" aria-selected="false">아시아</button>
+            <button type="button" class="dex-tab" data-region="유럽" role="tab" aria-selected="false">유럽</button>
+            <button type="button" class="dex-tab" data-region="아프리카" role="tab" aria-selected="false">아프리카</button>
+            <button type="button" class="dex-tab" data-region="아메리카" role="tab" aria-selected="false">아메리카</button>
+            <button type="button" class="dex-tab" data-region="오세아니아" role="tab" aria-selected="false">오세아니아</button>
+          </div>
+
+          <!-- Status filters -->
+          <div class="dex-status-row" id="dex-status-filters" role="group" aria-label="수집 상태 필터">
+            <button type="button" class="status-pill is-selected" data-status="all">전체</button>
+            <button type="button" class="status-pill" data-status="unlocked">수집함</button>
+            <button type="button" class="status-pill" data-status="locked">미수집</button>
+            <button type="button" class="status-pill" data-status="wrong">자주 틀림</button>
+          </div>
+        </header>
+
+        <div class="dex-body">
+          <div class="dex-grid" id="dex-grid" role="list"></div>
+          <div class="dex-empty is-hidden" id="dex-empty">
+            <p class="dex-empty-title">조건에 맞는 국가가 없어요</p>
+            <p class="dex-empty-sub">다른 필터나 검색어를 선택해 보세요.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================
+       03. WRONG ANSWER COMPARISON SHEET / MODAL
+  ===================================================== -->
+  <div class="modal-backdrop is-hidden" id="wrong-modal" role="dialog" aria-modal="true" aria-labelledby="wrong-modal-title">
+    <div class="sheet-card" id="wrong-sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h3 class="sheet-title" id="wrong-modal-title">앗, 틀렸어요! 💔 (남은 목숨 2)</h3>
+
+      <div class="compare-grid">
+        <div class="compare-card compare-card-wrong">
+          <span class="compare-label compare-label-wrong">내가 고른 국기</span>
+          <div class="flag-slot flag-slot-sm">
+            <img id="wrong-chosen-img" class="flag-img" src="" alt="내가 고른 국기" />
+          </div>
+          <span class="compare-name" id="wrong-chosen-name">아일랜드</span>
+        </div>
+
+        <div class="compare-card compare-card-correct">
+          <span class="compare-label compare-label-correct">정답 국기</span>
+          <div class="flag-slot flag-slot-sm">
+            <img id="wrong-correct-img" class="flag-img" src="" alt="정답 국기" />
+          </div>
+          <span class="compare-name" id="wrong-correct-name">코트디부아르</span>
+        </div>
+      </div>
+
+      <div class="similar-alert is-hidden" id="wrong-similar-alert">
+        <span aria-hidden="true">⚠️</span>
+        <span id="wrong-similar-text">자주 헷갈리는 닮은꼴 국기예요! 색상과 문양을 비교해 보세요.</span>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-box-header">
+          <span class="tip-box-label">💡 암기 팁</span>
+          <span class="tip-meta-tag" id="wrong-meta-tag">아프리카 · 수도 야무수크로</span>
+        </div>
+        <p class="tip-box-body" id="wrong-tip-text"></p>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="btn-next-question">다음 문제로 →</button>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       DEX DETAIL MODAL
+  ===================================================== -->
+  <div class="modal-backdrop modal-backdrop-center is-hidden" id="dex-detail-modal" role="dialog" aria-modal="true" aria-labelledby="dex-detail-name">
+    <div class="detail-card">
+      <button type="button" class="detail-close-btn" id="btn-close-dex-detail" aria-label="상세 팝업 닫기">✕</button>
+
+      <div class="detail-flag-wrap">
+        <div class="flag-slot flag-slot-md">
+          <img id="dex-detail-img" class="flag-img" src="" alt="국기 상세" />
+        </div>
+      </div>
+
+      <div class="detail-head">
+        <h3 class="detail-name" id="dex-detail-name">대한민국</h3>
+        <div class="detail-tags">
+          <span class="detail-tag" id="dex-detail-region">아시아</span>
+          <span class="detail-tag" id="dex-detail-capital">수도: 서울</span>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-box-header">
+          <span class="tip-box-label">💡 암기 팁</span>
+        </div>
+        <p class="tip-box-body" id="dex-detail-tip"></p>
+      </div>
+
+      <div class="detail-clues">
+        <div class="detail-clue-row">
+          <span class="detail-clue-k">지리 힌트</span>
+          <span class="detail-clue-v" id="dex-detail-clue-geo"></span>
+        </div>
+        <div class="detail-clue-row">
+          <span class="detail-clue-k">국기 특징</span>
+          <span class="detail-clue-v" id="dex-detail-clue-flag"></span>
+        </div>
+      </div>
+
+      <div class="detail-stats" id="dex-detail-stats">
+        <div class="stat-cell">
+          <span class="stat-label">정답</span>
+          <span class="stat-val stat-val-correct tabular" id="dex-stat-correct">0회</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">오답</span>
+          <span class="stat-val stat-val-wrong tabular" id="dex-stat-wrong">0회</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">정답률</span>
+          <span class="stat-val tabular" id="dex-stat-rate">-</span>
+        </div>
+      </div>
+
+      <div class="detail-similar-section" id="dex-detail-similar-section">
+        <span class="detail-similar-title">헷갈리기 쉬운 국기</span>
+        <div class="detail-similar-list" id="dex-detail-similar-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
